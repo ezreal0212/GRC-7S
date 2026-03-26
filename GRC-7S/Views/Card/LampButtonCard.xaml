@@ -1,0 +1,42 @@
+﻿<UserControl x:Class="GRC7S.Views.LampButtonCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:GRC7S.Views"
+             xmlns:models="clr-namespace:GRC7S.Models">
+
+    <Border Margin="5"
+            Padding="10"
+            BorderBrush="{StaticResource WindowBackgroundBrush}"
+            BorderThickness="2"
+            CornerRadius="5">
+
+        <Button Command="{Binding Command, RelativeSource={RelativeSource AncestorType=views:LampButtonCard}}"
+                IsEnabled="{Binding IsEnabledCard, RelativeSource={RelativeSource AncestorType=views:LampButtonCard}}"
+                models:ButtonBehavior.ClickInterval="{Binding ClickInterval, RelativeSource={RelativeSource AncestorType=views:LampButtonCard}}"
+                Style="{StaticResource IndustrialButton}">
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+
+                <!-- 文字 -->
+                <TextBlock Text="{Binding Text, RelativeSource={RelativeSource AncestorType=views:LampButtonCard}}"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"
+                           Margin="10,0" />
+
+                <!-- 狀態燈 -->
+                <Ellipse Width="36"
+                         Height="36"
+                         Margin="5,0,0,0"
+                         VerticalAlignment="Center"
+                         Stroke="Gray"
+                         StrokeThickness="1.5"
+                         Fill="{Binding LampBrush, RelativeSource={RelativeSource AncestorType=views:LampButtonCard}}" />
+
+            </StackPanel>
+
+        </Button>
+
+    </Border>
+</UserControl>

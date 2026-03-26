@@ -1,12 +1,450 @@
-﻿<Window x:Class="GRC_7S.MainWindow"
+﻿<Window x:Class="GRC7S.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:GRC_7S"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        xmlns:local="clr-namespace:GRC7S"
+        xmlns:localViews="clr-namespace:GRC7S.Views"
+   
+        xmlns:GPMVVMModels="clr-namespace:GPMVVM.Models;assembly=GPMVVM"
+        xmlns:GPMVVMCoreModels="clr-namespace:GPMVVM.Models;assembly=GPMVVM.Core"
+        xmlns:GPMVVMViews="clr-namespace:GPMVVM.Views;assembly=GPMVVM"
+        x:Name="Main"
+        Title="{Binding MainVM.Title, Mode=OneWay}"
+        Width="800"
+        Height="450"
+        Icon="pack://application:,,,/Views/Resources/GP.ico"
+        Loaded="Window_Loaded"
+        Style="{StaticResource UniversalWindow}"
+        WindowState="Maximized"
+        DataContext="{StaticResource Mediator}"
+        mc:Ignorable="d">
 
+    <GPMVVMViews:WindowStyle.TitleContent>
+        <Grid Margin="10,0,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock VerticalAlignment="Center"
+                       Text="{Binding MainVM.Version, Mode=OneWay}" />
+            <Grid Grid.Column="2"
+                  TextElement.FontSize="20"
+                  TextElement.FontWeight="ExtraBold">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="1"
+                        Width="25"
+                        Height="25"
+                        Margin="5,0,0,0"
+                        Padding="2,0,2,0"
+                        Background="{DynamicResource ErrorBrush}"
+                        CornerRadius="15">
+                    <TextBlock HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource GlyphBrush}"
+                               Text="G" />
+                    <i:Interaction.Triggers>
+                        <i:DataTrigger Binding="{Binding Gate.GateStatus.CurrentValue, Mode=OneWay}"
+                                       Value="True">
+                            <i:ChangePropertyAction PropertyName="Background"
+                                                    Value="{DynamicResource OKBrush}" />
+                        </i:DataTrigger>
+                        <i:DataTrigger Binding="{Binding Gate.GateStatus.CurrentValue, Mode=OneWay}"
+                                       Value="False">
+                            <i:ChangePropertyAction PropertyName="Background"
+                                                    Value="{DynamicResource ErrorBrush}" />
+                        </i:DataTrigger>
+                    </i:Interaction.Triggers>
+                </Border>
+                <Border Grid.Column="2"
+                        Margin="5,0,0,0"
+                        Padding="2,0,2,0"
+                        Background="{DynamicResource ErrorBrush}">
+                    <TextBlock HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource GlyphBrush}"
+                               Text="PLC1" />
+                    <i:Interaction.Triggers>
+                        <i:DataTrigger Binding="{Binding PLC1.ConnectionStatus.CurrentValue, Mode=OneWay}"
+                                       Value="True">
+                            <i:ChangePropertyAction PropertyName="Background"
+                                                    Value="{DynamicResource OKBrush}" />
+                        </i:DataTrigger>
+                        <i:DataTrigger Binding="{Binding PLC1.ConnectionStatus.CurrentValue, Mode=OneWay}"
+                                       Value="False">
+                            <i:ChangePropertyAction PropertyName="Background"
+                                                    Value="{DynamicResource ErrorBrush}" />
+                        </i:DataTrigger>
+                    </i:Interaction.Triggers>
+                </Border>
+                <Border Grid.Column="3"
+                        Margin="5,0,0,0"
+                        Padding="2,0,2,0"
+                        Background="{DynamicResource ErrorBrush}">
+                    <TextBlock HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource GlyphBrush}"
+                               Text="PLC2" />
+                    <i:Interaction.Triggers>
+                        <i:DataTrigger Binding="{Binding PLC2.ConnectionStatus.CurrentValue, Mode=OneWay}"
+                                       Value="True">
+                            <i:ChangePropertyAction PropertyName="Background"
+                                                    Value="{DynamicResource OKBrush}" />
+                        </i:DataTrigger>
+                        <i:DataTrigger Binding="{Binding PLC2.ConnectionStatus.CurrentValue, Mode=OneWay}"
+                                       Value="False">
+                            <i:ChangePropertyAction PropertyName="Background"
+                                                    Value="{DynamicResource ErrorBrush}" />
+                        </i:DataTrigger>
+                    </i:Interaction.Triggers>
+                </Border>
+                <Border Grid.Column="4"
+                        Margin="5,0,0,0"
+                        Padding="2,0,2,0"
+                        Background="{DynamicResource ErrorBrush}">
+                    <TextBlock HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource GlyphBrush}"
+                               Text="PLC3" />
+                    <i:Interaction.Triggers>
+                        <i:DataTrigger Binding="{Binding PLC3.ConnectionStatus.CurrentValue, Mode=OneWay}"
+                                       Value="True">
+                            <i:ChangePropertyAction PropertyName="Background"
+                                                    Value="{DynamicResource OKBrush}" />
+                        </i:DataTrigger>
+                        <i:DataTrigger Binding="{Binding PLC3.ConnectionStatus.CurrentValue, Mode=OneWay}"
+                                       Value="False">
+                            <i:ChangePropertyAction PropertyName="Background"
+                                                    Value="{DynamicResource ErrorBrush}" />
+                        </i:DataTrigger>
+                    </i:Interaction.Triggers>
+                </Border>
+     
+            </Grid>
+            
+            
+            
+            
+            <Border Grid.Column="4"
+                    Margin="0,0,10,0"
+                    Padding="10,0,10,0"
+                    Background="{StaticResource EnergyBrush}">
+                <TextBlock HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontWeight="ExtraBold"
+                           Foreground="Black"
+                           Text="{Binding User.Name, Mode=OneWay}" />
+            </Border>
+            <ToggleButton Grid.Column="5"
+                          Margin="0,0,10,0"
+                          Padding="8,0"
+                          DockPanel.Dock="Left"
+                          FontWeight="Bold"
+                          Foreground="{StaticResource GlyphBrush}"
+                          IsChecked="{Binding Visibility, ElementName=Authenticator, Mode=OneWay, Converter={StaticResource VisBool}}">
+                <ToggleButton.Content>
+                    <TextBlock HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontWeight="ExtraBold"
+                               Text="{Binding LoginState, Mode=OneWay}" />
+                </ToggleButton.Content>
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="Checked">
+                        <i:InvokeCommandAction Command="{Binding AuthenticatorVM.StartLogin, Mode=OneTime}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </ToggleButton>
+            <ListBox Grid.Column="6"
+                 Visibility="Collapsed"
+                     Width="84"
+                     FontSize="16"
+                     ItemContainerStyle="{StaticResource ListBoxItem_Top}"
+                     SelectedIndex="{Binding Language, ConverterParameter={x:Type GPMVVMCoreModels:Language}, Mode=TwoWay}"
+                     SelectionChanged="ListBox_SelectionChanged">
+                <ListBox.Template>
+                    <ControlTemplate>
+                        <ItemsPresenter />
+                    </ControlTemplate>
+                </ListBox.Template>
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="1" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <TextBlock Margin="4,0"
+                           Text="繁" />
+                <TextBlock Margin="4,0"
+                           Text="简" />
+                <TextBlock Margin="4,0"
+                           Text="EN" />
+            </ListBox>
+
+            <Border Grid.Column="7"
+                    Margin="5">
+                <TextBlock Grid.Column="7"       
+                     FontSize="18"
+                     FontWeight="Bold"
+                     Foreground="White"
+                     Text="{Binding CurrentTime}" />    
+            </Border>
+
+        </Grid>
+    </GPMVVMViews:WindowStyle.TitleContent>
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Closing">
+            <GPMVVMModels:InteractiveCommand Command="{Binding MainVM.ClosingCommand, Mode=OneTime}" />
+        </i:EventTrigger>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding MainVM.LoadedCommand, Mode=OneTime}"
+                                   CommandParameter="{Binding Dispatcher, ElementName=Main}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <Grid Background="{DynamicResource WindowBackgroundBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="135" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid x:Name="PopGrid"
+              Grid.RowSpan="2"
+              Grid.ColumnSpan="2">
+            <Border Background="#7F333333">
+                <Border.Visibility>
+                    <MultiBinding Converter="{StaticResource MultiAnyVisible}">
+                        <Binding ElementName="GlobalDialog"
+                                 Mode="OneWay"
+                                 Path="Visibility" />
+                        <Binding ElementName="Authenticator"
+                                 Mode="OneWay"
+                                 Path="Visibility" />
+                    </MultiBinding>
+                </Border.Visibility>
+            </Border>
+            <Grid>
+                <GPMVVMViews:ScreenKeyboard UILanguage="{Binding Language, Mode=OneWay}" />
+                <localViews:Authenticator x:Name="Authenticator"
+                                     DataContext="{Binding AuthenticatorVM, Mode=OneTime}" />
+                <GPMVVMViews:GlobalDialog x:Name="GlobalDialog"
+                                      DataContext="{Binding DialogVM, Mode=OneTime}" />
+            </Grid>
+        </Grid>
+        <TabControl Grid.Row="0"
+                    Grid.RowSpan="3"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    SelectedIndex="{Binding MainVM.MainIdx, Mode=TwoWay}"
+                    Template="{DynamicResource RightTabControl}">
+
+            <TabItem Height="70" />
+            <TabItem Width="135"
+                     TextElement.Foreground="{StaticResource GlyphBrush}">
+                <TabItem.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+
+                        <Viewbox Grid.Row="1"
+                                 StretchDirection="DownOnly">
+                            <TextBlock HorizontalAlignment="Center"
+                                       Text="{DynamicResource 生產頁面}" />
+                        </Viewbox>
+                    </Grid>
+                </TabItem.Header>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <localViews:MachineView DataContext="{Binding }"
+                                       FontSize="16"
+                                       FontWeight="Normal" />
+                </Grid>
+            </TabItem>
+
+            <TabItem Width="auto"
+                     TextElement.Foreground="{StaticResource GlyphBrush}">
+                <TabItem.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+
+                        <Viewbox Grid.Row="1"
+                                 StretchDirection="DownOnly">
+                            <TextBlock HorizontalAlignment="Center"
+                                       Text="{DynamicResource 事件履歷}" />
+                        </Viewbox>
+                    </Grid>
+                </TabItem.Header>
+                <localViews:LogView DataContext="{Binding LogVM, Mode=OneWay}"
+                               FontSize="14"
+                               FontWeight="Normal" />
+            </TabItem>
+
+            <!--<TabItem Width="auto"
+                     TextElement.Foreground="{StaticResource GlyphBrush}">
+                <TabItem.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+
+                        <Viewbox Grid.Row="1"
+                                 StretchDirection="DownOnly">
+                            <TextBlock HorizontalAlignment="Center"
+                                       TextAlignment="Center"
+                                       Text="{DynamicResource 生產履歷}" />
+                        </Viewbox>
+                    </Grid>
+                </TabItem.Header>
+
+                <localViews:ProductHistoryView DataContext="{Binding ProductHistoryVM, Mode=OneWay}" />
+            </TabItem>-->
+            
+            <!--<TabItem Width="auto"
+                     TextElement.Foreground="{StaticResource GlyphBrush}">
+                <TabItem.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+
+                        <Viewbox Grid.Row="1"
+                                 StretchDirection="DownOnly">
+                            <TextBlock HorizontalAlignment="Center"
+                                       TextAlignment="Center"
+                                       Text="批次履歷" />
+                        </Viewbox>
+                    </Grid>
+                </TabItem.Header>
+
+                <localViews:LotHistoryView DataContext="{Binding LotHistoryVM, Mode=OneWay}" />
+            </TabItem>-->
+
+            <TabItem Width="auto"
+                     TextElement.Foreground="{StaticResource GlyphBrush}">
+                <TabItem.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+
+                        <Viewbox Grid.Row="1"
+                                 StretchDirection="DownOnly">
+                            <TextBlock HorizontalAlignment="Center"
+                                       TextAlignment="Center"
+                                       Text="{DynamicResource 溫度履歷}" />
+                        </Viewbox>
+                    </Grid>
+                </TabItem.Header>
+
+                <localViews:TemperatureHistoryView DataContext="{Binding TemperatureHistoryVM, Mode=OneWay}" />
+            </TabItem>
+
+            <!--<TabItem Width="auto"
+                     TextElement.Foreground="{StaticResource GlyphBrush}">
+                <TabItem.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+
+                        <Viewbox Grid.Row="1"
+                                 StretchDirection="DownOnly">
+                            <TextBlock HorizontalAlignment="Center"
+                                       Text="{DynamicResource 配方管理}" />
+                        </Viewbox>
+                    </Grid>
+                </TabItem.Header>
+                <localViews:RecipeControl Margin="0,4,0,0"
+                                          DataContext="{Binding RecipeVM, Mode=OneWay}">
+                   
+                </localViews:RecipeControl>
+            </TabItem>-->
+
+            <TabItem Width="auto"
+                     TextElement.Foreground="{StaticResource GlyphBrush}">
+                <TabItem.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+
+                        <Viewbox Grid.Row="1"
+                                 StretchDirection="DownOnly">
+                            <TextBlock HorizontalAlignment="Center"
+                                       Text="MES 履历" />
+                        </Viewbox>
+                    </Grid>
+                </TabItem.Header>
+                <localViews:EAPHistoryView Margin="0,4,0,0"
+                                          DataContext="{Binding EAPHistoryVM, Mode=OneWay}">
+                   
+                </localViews:EAPHistoryView>
+            </TabItem>
+
+        </TabControl>
+      
+        <Viewbox Grid.Row="0"
+                 Grid.Column="1"
+                 Stretch="Fill">
+            <Border Background="{DynamicResource WindowBackgroundBrush6}"
+                    BorderBrush="{DynamicResource WindowBackgroundBrush4}"
+                    BorderThickness="1,0,0,1"
+                    Child="{StaticResource GP_Logo}" />
+        </Viewbox>
     </Grid>
 </Window>
+    
+    

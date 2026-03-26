@@ -1,0 +1,187 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+   
+    
+    
+    <Style x:Key="IndustrialButton"
+           TargetType="Button"
+           BasedOn="{StaticResource {x:Type Button}}">
+
+        <!-- 共同行為，不管顏色 -->
+        <Setter Property="Foreground"
+                Value="White" />
+        <Setter Property="Padding"
+                Value="12" />
+        <Setter Property="BorderThickness"
+                Value="1" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="5"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Border>
+
+                    <ControlTemplate.Triggers>
+
+                        <!-- Hover -->
+                        <Trigger Property="IsMouseOver"
+                                 Value="True">
+                            <Setter TargetName="Bd"
+                                    Property="Opacity"
+                                    Value="0.85" />
+                        </Trigger>
+
+                        <!-- Press -->
+                        <Trigger Property="IsPressed"
+                                 Value="True">
+                            <Setter TargetName="Bd"
+                                    Property="Opacity"
+                                    Value="0.6" />
+                            <Setter TargetName="Bd"
+                                    Property="RenderTransform">
+                                <Setter.Value>
+                                    <TranslateTransform Y="1" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+
+                        <!-- Disabled -->
+                        <Trigger Property="IsEnabled"
+                                 Value="False">
+                            <Setter TargetName="Bd"
+                                    Property="Opacity"
+                                    Value="0.4" />
+                        </Trigger>
+
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+    </Style>
+
+    <Style x:Key="StylishGroupBox"
+           TargetType="{x:Type GroupBox}">
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource WindowBackgroundBrush4}" />
+        <Setter Property="BorderThickness"
+                Value="5" />
+        <Setter Property="Foreground"
+                Value="{DynamicResource BaseForeground}" />
+        <Setter Property="FrameworkElement.OverridesDefaultStyle"
+                Value="True" />
+        <Setter Property="Margin"
+                Value="4" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type GroupBox}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition MinWidth="10" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition MinWidth="10" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="2,2,0,0"
+                                    CornerRadius="0,0,0,0" />
+                            <Border Grid.Column="2"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="0,2,2,0"
+                                    CornerRadius="0,0,0,0" />
+                            <ContentPresenter Grid.Column="1"
+                                              Margin="8,-3,8,0"
+                                              VerticalAlignment="Top"
+                                              ContentSource="Header"
+                                              RecognizesAccessKey="True"
+                                              TextElement.Foreground="{DynamicResource WindowBackgroundBrush}" />
+                        </Grid>
+                        <Border Grid.Row="1"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="2,0,2,2"
+                                CornerRadius="0,0,0,0">
+                            <ContentPresenter Margin="8,0,8,8" />
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AlarmListBoxItemStyle"
+           TargetType="ListBoxItem">
+        <Setter Property="Background"
+                Value="Transparent" />
+        <Setter Property="Foreground"
+                Value="Red" />
+        <Setter Property="Padding"
+                Value="4" />
+        <Setter Property="HorizontalContentAlignment"
+                Value="Stretch" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}">
+                        <ContentPresenter Margin="10,2"
+                                          VerticalAlignment="Center" />
+                    </Border>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver"
+                                 Value="True">
+                            <Setter TargetName="Bd"
+                                    Property="Background"
+                                    Value="#33FFFFFF" />
+                        </Trigger>
+
+                        <Trigger Property="IsSelected"
+                                 Value="True">
+                            <Setter TargetName="Bd"
+                                    Property="Background"
+                                    Value="#55FF0000" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ValueBorder"
+           TargetType="Border">
+        <Setter Property="Background"
+                Value="{StaticResource WindowBackgroundBrush6}" />
+        <Setter Property="BorderBrush"
+                Value="{StaticResource WindowBackgroundBrush4}" />
+        <Setter Property="BorderThickness"
+                Value="1" />
+        <Setter Property="TextElement.Foreground"
+                Value="{StaticResource BaseForeground}" />
+        <Style.Triggers>
+            <Trigger Property="IsEnabled"
+                     Value="False">
+                <Setter Property="Background"
+                        Value="{StaticResource DisabledBackgroundBrush}" />
+                <Setter Property="BorderBrush"
+                        Value="{StaticResource DisabledBorderBrush}" />
+                <Setter Property="TextElement.Foreground"
+                        Value="{StaticResource DisabledForegroundBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+</ResourceDictionary>

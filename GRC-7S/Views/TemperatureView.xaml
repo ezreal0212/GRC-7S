@@ -1,0 +1,47 @@
+﻿<UserControl x:Class="GRC7S.Views.TemperatureView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:oxy="http://oxyplot.org/wpf"
+             xmlns:oxyPlot="clr-namespace:OxyPlot;assembly=OxyPlot"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Border
+            Grid.Row="0"
+            Margin="1"
+            Background="{StaticResource WindowBackgroundBrush2}"
+            BorderBrush="{StaticResource WindowBackgroundBrush4}"
+            BorderThickness="1,0,1,1">
+            <oxy:PlotView
+                Background="{StaticResource WindowBackgroundBrush2}"
+                IsMouseWheelEnabled="False"
+                Model="{Binding Chart, Mode=OneWay}">
+                <oxy:PlotView.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Command="{Binding ButtomReset}" Header="Reset" />
+                    </ContextMenu>
+                </oxy:PlotView.ContextMenu>
+                <oxy:PlotView.DefaultTrackerTemplate>
+                    <ControlTemplate>
+                        <oxy:TrackerControl
+                            d:DataContext="{d:DesignInstance oxy:TrackerControl}"
+                            Background="{StaticResource LightBrush}"
+                            BorderBrush="{StaticResource WindowBackgroundBrush4}"
+                            BorderThickness="1"
+                            CornerRadius="0"
+                            LineExtents="{Binding (oxyPlot:PlotElement.PlotModel).PlotArea}"
+                            LineStroke="{StaticResource BaseForeground}"
+                            Position="{Binding Position}"
+                            VerticalLineVisibility="Collapsed">
+                            <oxy:TrackerControl.Content>
+                                <TextBlock Margin="4" Text="{Binding}" />
+                            </oxy:TrackerControl.Content>
+                        </oxy:TrackerControl>
+                    </ControlTemplate>
+                </oxy:PlotView.DefaultTrackerTemplate>
+            </oxy:PlotView>
+        </Border>
+    </Grid>
+</UserControl>

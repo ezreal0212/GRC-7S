@@ -1,0 +1,21 @@
+﻿{
+  "PLCIP": "192.168.3.39",
+  "ApiBaseUrl": "http://10.3.46.90:7667",
+  "MachineCode": "M100000009",
+  "LineCode": "M100000009",
+  "DataOutputPath": "C:\\GPOutput",
+  "RecipeOutputPath": "C:\\GPRecipeOutput",
+  "RecipeImportPath": "C:\\GPOutput\\Recipe.csv",
+  "Lng": 1,
+  "OvenCount": 1,
+  "ClearLineCountdown": 5,
+  "RecordDelay": 1,
+  "ClearInputDelay": 60,
+  "PageMinLevels": {
+    "Product": 2,
+    "Logs": 1,
+    "ProductHistory": 1,
+    "TemperatureHistory": 1,
+    "RecipeControl": 1
+  }
+}

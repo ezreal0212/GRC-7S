@@ -1,0 +1,48 @@
+﻿<UserControl x:Class="GRC7S.Views.MachineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:GRC7S"
+             xmlns:localViews="clr-namespace:GRC7S.Views"
+        
+             xmlns:GPMVVMModels="clr-namespace:GPMVVM.Models;assembly=GPMVVM"
+             xmlns:GPMVVMCoreModels="clr-namespace:GPMVVM.Models;assembly=GPMVVM.Core"
+             xmlns:GPMVVMViews="clr-namespace:GPMVVM.Views;assembly=GPMVVM"
+             
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             DataContext="{Binding}"
+             d:DataContext="{d:DesignInstance Type=local:Mediator, IsDesignTimeCreatable=False}"
+             mc:Ignorable="d"
+             d:DesignHeight="450"
+             d:DesignWidth="800">
+
+    <Grid Background="{StaticResource WindowBackgroundBrush6}"
+          TextElement.FontSize="24"
+          TextElement.FontWeight="ExtraBold">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <TabControl Grid.Row="0"
+                    FontSize="24">
+
+            <TabItem Header="{DynamicResource 第一段}">
+                <localViews:Coater1View />
+            </TabItem>
+
+            <TabItem Header="{DynamicResource 第二段}">
+                <localViews:Coater2View />
+            </TabItem>
+
+            <TabItem Header="{DynamicResource 第三段}">
+                <localViews:Coater3View />
+            </TabItem>
+        </TabControl>
+
+    </Grid>
+</UserControl>
+    
