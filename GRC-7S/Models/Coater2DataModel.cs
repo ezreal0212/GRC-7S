@@ -277,7 +277,7 @@ public class Coater2DataModel : PLCDataProvider
     }
 
     /// <summary> 第1段 OvenPV (度C /0.1) </summary>
-    [PLCData(DataType.D, 2400, 0.1, LogType.StatusVariables)]
+    [PLCData(DataType.D, 2500, 0.1, LogType.StatusVariables)]
     public double  OvenPV1
     {
         get => Get<double>();
@@ -285,7 +285,7 @@ public class Coater2DataModel : PLCDataProvider
     }
 
     /// <summary> 第2段 OvenPV (度C /0.1) </summary>
-    [PLCData(DataType.D, 2401, 0.1, LogType.StatusVariables)]
+    [PLCData(DataType.D, 2501, 0.1, LogType.StatusVariables)]
     public double  OvenPV2
     {
         get => Get<double>();
@@ -293,7 +293,7 @@ public class Coater2DataModel : PLCDataProvider
     }
 
     /// <summary> 第1段SV (度C /0.1) </summary>
-    [PLCData(DataType.D, 2450, 0.1, LogType.StatusVariables)]
+    [PLCData(DataType.D, 2600, 0.1, LogType.StatusVariables)]
     public double OvenSV1
     {
         get => Get<double>();
@@ -301,7 +301,7 @@ public class Coater2DataModel : PLCDataProvider
     }
 
     /// <summary> 第2段SV (度C /0.1) </summary>
-    [PLCData(DataType.D, 2451, 0.1, LogType.StatusVariables)]
+    [PLCData(DataType.D, 2601, 0.1, LogType.StatusVariables)]
     public double OvenSV2
     {
         get => Get<double>();

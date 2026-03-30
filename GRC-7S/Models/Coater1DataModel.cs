@@ -30,6 +30,14 @@ public class Coater1DataModel : PLCDataProvider
         set => Set(value);
     }
 
+    /// <summary> 1= 開啟 </summary>
+    [PLCData(DataType.D, 9150, 1, LogType.StatusVariables)]
+    public short MesSwitch
+    {
+        get => Get<short>();
+        set => Set(value);
+    }
+
     #region GRC-7S 狀態點位
 
     /// <summary> 自動啟動中 </summary>
@@ -280,7 +288,7 @@ public class Coater1DataModel : PLCDataProvider
     }
 
     /// <summary> 第1段 OvenPV </summary>
-    [PLCData(DataType.D, 2400, 0.1, LogType.StatusVariables)]
+    [PLCData(DataType.D, 2500, 0.1, LogType.StatusVariables)]
     public double OvenPV1
     {
         get => Get<double>();
@@ -288,7 +296,7 @@ public class Coater1DataModel : PLCDataProvider
     }
 
     /// <summary> 第2段 OvenPV </summary>
-    [PLCData(DataType.D, 2401, 0.1, LogType.StatusVariables)]
+    [PLCData(DataType.D, 2501, 0.1, LogType.StatusVariables)]
     public double OvenPV2
     {
         get => Get<double>();
@@ -296,7 +304,7 @@ public class Coater1DataModel : PLCDataProvider
     }
 
     /// <summary> 第1段 OvenSV </summary>
-    [PLCData(DataType.D, 2450, 0.1, LogType.StatusVariables)]
+    [PLCData(DataType.D, 2600, 0.1, LogType.StatusVariables)]
     public double OvenSV1
     {
         get => Get<double>();
@@ -304,7 +312,7 @@ public class Coater1DataModel : PLCDataProvider
     }
 
     /// <summary> 第2段 OvenSV </summary>
-    [PLCData(DataType.D, 2451, 0.1, LogType.StatusVariables)]
+    [PLCData(DataType.D, 2601, 0.1, LogType.StatusVariables)]
     public double OvenSV2
     {
         get => Get<double>();
@@ -465,10 +473,8 @@ public class Coater1DataModel : PLCDataProvider
     [PLCBit(BitType.M, 67, LogType.Alarm)] public bool PLC1_M0067 { get => Get<bool>(); set => Set(value); } // C_後方板架记忆有料无法步进一行程(67)
     [PLCBit(BitType.M, 68, LogType.Alarm)] public bool PLC1_M0068 { get => Get<bool>(); set => Set(value); } // C_出料板架有料记忆手动清除
     [PLCBit(BitType.M, 3671, LogType.Alarm)] public bool PLC1_M3671 { get => Get<bool>(); set => Set(value); } // C_涂布轮校正完成
-    [PLCBit(BitType.M, 211, LogType.Alarm)] public bool PLC1_M0211 { get => Get<bool>(); set => Set(value); } // (空)
-    [PLCBit(BitType.M, 203, LogType.Alarm)] public bool PLC1_M0203 { get => Get<bool>(); set => Set(value); } // (空)
-    [PLCBit(BitType.M, 231, LogType.Alarm)] public bool PLC1_M0231 { get => Get<bool>(); set => Set(value); } // (空)
-    [PLCBit(BitType.M, 230, LogType.Alarm)] public bool PLC1_M0230 { get => Get<bool>(); set => Set(value); } // (空)
+  
+
     [PLCBit(BitType.M, 231, LogType.Alarm)] public bool PLC1_M0231_2 { get => Get<bool>(); set => Set(value); } // (空) 避免重複名稱，加後綴
     [PLCBit(BitType.M, 232, LogType.Alarm)] public bool PLC1_M0232 { get => Get<bool>(); set => Set(value); } // (空)
     [PLCBit(BitType.M, 621, LogType.Alarm)] public bool PLC1_M0621 { get => Get<bool>(); set => Set(value); } // (空)

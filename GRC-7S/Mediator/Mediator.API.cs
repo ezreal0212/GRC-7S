@@ -24,14 +24,26 @@ public partial class Mediator : ObservableObject
     {
         try
         {
-            // 檢查爐內是否有板
-            if (PLC3.InnerPanelCount > 0)
+         
+
+                // 檢查爐內是否有板
+                if (PLC3.InnerPanelCount > 0)
             {
                 Log.Warning($"下發配方失敗：爐內有板，數量 = {PLC3.InnerPanelCount}");
                 DialogVM.Show(new Dictionary<Language, string>
             {
                 { Language.CHS, $"爐內有板 {PLC3.InnerPanelCount} 片，請先清線。" }
+            }, DialogMsgType.Normal);   // 檢查爐內是否有板
+            if (PLC1.MesSwitch != 1)
+            {
+                Log.Warning($"下發配方失敗：請先切換機台為MES模式");
+                DialogVM.Show(new Dictionary<Language, string>
+            {
+                { Language.CHS, $"下發配方失敗：請先切換機台為MES模式。" }
             }, DialogMsgType.Normal);
+                return (1, "下發配方失敗：請先切換機台為MES模式。");
+            }
+
                         return (1, "爐內有板，請先清線。");
             }
 
@@ -99,8 +111,8 @@ public partial class Mediator : ObservableObject
         var tasks = new[]
     {
         TotalPLCVM.Coater1VM.WriteRecipe(recipe),
-        //TotalPLCVM.Coater2VM.WriteRecipe(recipe),
-        //TotalPLCVM.Coater3VM.WriteRecipe(recipe)
+        TotalPLCVM.Coater2VM.WriteRecipe(recipe),
+        TotalPLCVM.Coater3VM.WriteRecipe(recipe)
     };
 
         var results = await Task.WhenAll(tasks);

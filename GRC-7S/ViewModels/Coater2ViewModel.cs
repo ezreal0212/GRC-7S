@@ -131,7 +131,7 @@ public class Coater2ViewModel : ObservableObject //: Equipment
     public async Task<bool> WriteRecipe(PLCRecipe r)
     {
         // 寫入參數
-        Coater2Obj.RecipeName          = r.RecipeName;
+        //Coater2Obj.RecipeName          = r.RecipeName;
         Coater2Obj.SubstrateWidth      = r.SubstrateWidthSV;
         Coater2Obj.PartNumber          = r.PartNumberNameSV;
         Coater2Obj.InkName             = r.InkNameSV;       
@@ -155,8 +155,6 @@ public class Coater2ViewModel : ObservableObject //: Equipment
         return await WaitForRecipeVerifyAsync(r, timeoutMs: 50_000);
     }
 
-
-  
 
 
     private async Task<bool> WaitForRecipeVerifyAsync(PLCRecipe r, int timeoutMs, int intervalMs = 300)

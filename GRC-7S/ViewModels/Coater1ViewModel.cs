@@ -137,7 +137,7 @@ public class Coater1ViewModel : ObservableObject //: Equipment
     public async Task<bool> WriteRecipe(PLCRecipe r)
     {
         // 寫入參數
-        Coater1Obj.RecipeName                  = r.RecipeName;
+        //Coater1Obj.RecipeName                  = r.RecipeName;
         Coater1Obj.SubstrateWidth      = r.SubstrateWidthSV;
         Coater1Obj.PartNumber          = r.PartNumberNameSV;
         Coater1Obj.InkName             = r.InkNameSV;
@@ -146,12 +146,12 @@ public class Coater1ViewModel : ObservableObject //: Equipment
         Coater1Obj.CoatingTimes        = r.Coater1CoatingTimes;
         Coater1Obj.FeedingDropSpeed    = r.Coater1FeedingDownSpeed;
         Coater1Obj.InkWeightTolerance = r.Coater1InkWeightTolerance;
-
-        Coater1Obj.BakingTimeSV       = r.Coater1BakingTimeSV;
         Coater1Obj.BladePressure1SV    = r.Coater1BladePressure1SV;
         Coater1Obj.BladePressure2SV    = r.Coater1BladePressure2SV;
         Coater1Obj.BladePressure3SV    = r.Coater1BladePressure3SV;
         Coater1Obj.BladePressure4SV    = r.Coater1BladePressure4SV;
+
+        Coater1Obj.BakingTimeSV       = r.Coater1BakingTimeSV;
         Coater1Obj.OvenSV1                     = r.Coater1OvenSV1;
         Coater1Obj.OvenSV2                     = r.Coater1OvenSV2;
 
@@ -183,8 +183,6 @@ public class Coater1ViewModel : ObservableObject //: Equipment
     {
         return
 
-
-            // 數值參數
             Coater1Obj.PlugTimes          == r.Coater1PlugTimes &&
             Coater1Obj.SubstrateWidth     == r.SubstrateWidthSV &&           
             Coater1Obj.CoatingSpeed       == r.Coater1CoatingSpeed &&

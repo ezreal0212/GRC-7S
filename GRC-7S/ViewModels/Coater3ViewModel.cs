@@ -128,7 +128,7 @@ public class Coater3ViewModel : ObservableObject //: Equipment
     public async Task<bool> WriteRecipe(PLCRecipe r)
     {
         // 寫入參數
-        Coater3Obj.RecipeName                  = r.RecipeName;
+        //Coater3Obj.RecipeName                  = r.RecipeName;
         Coater3Obj.SubstrateWidth              = r.SubstrateWidthSV;
         Coater3Obj.PartNumber                  = r.PartNumberNameSV;
         Coater3Obj.InkName                     = r.InkNameSV;
@@ -137,6 +137,11 @@ public class Coater3ViewModel : ObservableObject //: Equipment
         Coater3Obj.CoatingTimes                = r.Coater3CoatingTimes;
         Coater3Obj.FeedingDropSpeed            = r.Coater3FeedingDownSpeed;
         Coater3Obj.InkWeightTolerance          = r.Coater3InkWeightTolerance;
+
+        Coater3Obj.BladePressure1SV            = r.Coater3BladePressure1SV;
+        Coater3Obj.BladePressure2SV            = r.Coater3BladePressure2SV;
+        Coater3Obj.BladePressure3SV            = r.Coater3BladePressure3SV;
+        Coater3Obj.BladePressure4SV            = r.Coater3BladePressure4SV;
 
         Coater3Obj.BakingTimeSV                = r.Coater3BakingTimeSV;
         Coater3Obj.OvenSV1                     = r.Coater3OvenSV1;
@@ -169,8 +174,6 @@ public class Coater3ViewModel : ObservableObject //: Equipment
 
         return false;
     }
-
-
 
 
     private bool VerifyRecipe(PLCRecipe r)

@@ -32,6 +32,8 @@ public partial class Mediator : ObservableObject
 
     }
 
+    public ICommand MesSwitchCommand { get; private set; }
+
     public ICommand RemoteAddLotCommand { get; private set; }
 
     public ICommand RemoveLotCommand { get; private set; }
@@ -46,7 +48,21 @@ public partial class Mediator : ObservableObject
 
     private void InitCommand()
     {
-     
+
+        MesSwitchCommand = new RelayCommand(_ =>
+        {
+          
+            if(PLC1.MesSwitch == 0)
+            {
+                PLC1.MesSwitch = 1;
+            }
+            else
+            {
+                PLC1.MesSwitch = 0;
+            }
+
+        });
+
 
         //測試用
         WriteRecipeCommand = new RelayCommand(async _ => {

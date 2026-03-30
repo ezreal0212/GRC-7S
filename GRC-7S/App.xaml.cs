@@ -95,10 +95,31 @@ public partial class App : Application
 
     private void Application_Exit(object sender, ExitEventArgs e)
     {
+        try
+        {
+           
+            if (MainWindow?.DataContext is Mediator mediator)
+            {
+                Log.Information("Application exiting, stopping API server...");
+
+             
+                mediator.APIServer.StopAsync().GetAwaiter().GetResult();
+
+                Log.Information("API server stopped successfully");
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Error stopping API server during application exit");
+        }
+
         if (e.ApplicationExitCode != 23555277)
         {
             Log.Debug("程序未經授權中止");
         }
+
+        // 确保日志刷新
+        Log.CloseAndFlush();
     }
 
 

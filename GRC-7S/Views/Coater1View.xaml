@@ -170,7 +170,16 @@
                                Value="{Binding PLC1.OvenPV2}"
                                DisplaySection="1"
                                StepsSource="{Binding PLC1.OvenSV2}" />
-      
+
+        <localViews:ToggleButtonCard 
+            Grid.Row="4"
+            Grid.Column="5"
+            IsOn="{Binding PLC1.MesSwitch, Mode=TwoWay}"
+                                Command="{Binding MesSwitchCommand}"
+                                OnText="MES 功能開啟"
+                                OffText="MES 功能關閉"
+                                OnBrush="Green"
+                                OffBrush="Gray" />
 
     </Grid>
 </UserControl>
