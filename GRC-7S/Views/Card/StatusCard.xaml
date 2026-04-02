@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="GRC7S.Views.StatusCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="80"
+             d:DesignWidth="200"
+             x:Name="root">
+
+    <Border Margin="5"
+            Padding="10"
+            BorderBrush="{StaticResource WindowBackgroundBrush}"
+            BorderThickness="2"
+            CornerRadius="5">
+
+        <Border.Style>
+            <Style TargetType="Border">
+                <!-- 預設 OFF 背景色 -->
+                <Setter Property="Background"
+                        Value="{Binding OffBackground, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=LightGray}" />
+
+                <Style.Triggers>
+                    <!-- ON 狀態背景色 -->
+                    <DataTrigger Binding="{Binding IsOn, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                 Value="True">
+                        <Setter Property="Background"
+                                Value="{Binding OnBackground, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=LightGreen}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+
+        <!-- 文字內容會根據 IsOn 狀態切換 -->
+        <TextBlock FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <!-- 預設 OFF 狀態 -->
+                    <Setter Property="Text"
+                            Value="{Binding OffText, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=OFF}" />
+                    <Setter Property="Foreground"
+                            Value="{Binding OffForeground, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=Black}" />
+                    <Setter Property="FontSize"
+                            Value="{Binding MainTextFontSize, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=16}" />
+
+                    <Style.Triggers>
+                        <!-- ON 狀態 -->
+                        <DataTrigger Binding="{Binding IsOn, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                     Value="True">
+                            <Setter Property="Text"
+                                    Value="{Binding OnText, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=ON}" />
+                            <Setter Property="Foreground"
+                                    Value="{Binding OnForeground, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=White}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+    </Border>
+</UserControl>

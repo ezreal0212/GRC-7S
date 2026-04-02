@@ -1,0 +1,116 @@
+﻿<UserControl x:Class="GRC7S.Views.PVStrCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="160"
+             d:DesignWidth="260"
+             x:Name="root">
+
+    <Border Margin="{Binding Margin, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=5}"
+            Padding="{Binding Padding, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=12}"
+            BorderBrush="{StaticResource WindowBackgroundBrush}"
+            BorderThickness="{Binding BorderThickness, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=2}"
+            CornerRadius="{Binding CornerRadius, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=5}"
+            Background="{Binding Background, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=null}">
+
+        <Border.Style>
+            <Style TargetType="Border">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding UseShadow, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                 Value="True">
+                        <Setter Property="Effect">
+                            <Setter.Value>
+                                <DropShadowEffect BlurRadius="5"
+                                                  ShadowDepth="2"
+                                                  Opacity="0.12" />
+                            </Setter.Value>
+                        </Setter>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="0.5*" />
+                <RowDefinition Height="1*" />
+                <RowDefinition Height="1*" />
+            </Grid.RowDefinitions>
+
+            <!-- 左上角標題 -->
+            <TextBlock Grid.Row="0"
+                       Text="{Binding Title, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                       FontSize="{Binding TitleFontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                       FontWeight="SemiBold"
+                       Foreground="{Binding TitleForeground, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                       HorizontalAlignment="Left"
+                       Margin="0,0,0,5" />
+
+            <!-- 設定值卡片 -->
+            <Border Grid.Row="1"
+                    Background="{Binding SetValueBackground, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    BorderBrush="{Binding SetValueBorderBrush, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="3,3"
+                    Margin="0,0,0,5">
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="{Binding SetValueLabel, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="{Binding SetValueLabelForeground, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding SetValue, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               FontSize="{Binding SetValueFontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               FontWeight="Bold"
+                               Foreground="{Binding SetValueForeground, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Unit, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               FontSize="{Binding UnitFontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               FontWeight="Normal"
+                               Foreground="{Binding UnitForeground, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               Margin="5,0,0,0"
+                               VerticalAlignment="Bottom" />
+                </StackPanel>
+            </Border>
+
+            <!-- 實際值卡片 -->
+            <Border Grid.Row="2"
+                    Background="{Binding ValueBackground, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    BorderBrush="{Binding ValueBorderBrush, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    CornerRadius="8"
+                    BorderThickness="1"
+                    Padding="3,3"
+                    Margin="0,0,0,5">
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="{Binding ValueLabel, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="{Binding ValueLabelForeground, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding Value, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               FontSize="{Binding ValueFontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               FontWeight="Bold"
+                               Foreground="{Binding ValueForeground, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Unit, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               FontSize="{Binding UnitFontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               FontWeight="Normal"
+                               Foreground="{Binding UnitForeground, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                               Margin="5,0,0,0"
+                               VerticalAlignment="Bottom" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

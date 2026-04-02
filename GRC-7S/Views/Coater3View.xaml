@@ -48,7 +48,7 @@
                            Title="{DynamicResource 油墨型號}"
                            Value="{Binding PLC3.InkName}"
                            Unit=""
-                           ValueFontSize="18"
+                           ValueFontSize="20"
                            ValueForeground="Blue" />
 
         <localViews:PVCard Grid.Row="0"
@@ -146,88 +146,65 @@
                            Title="{DynamicResource 料號}"
                            Value="{Binding PLC3.PartNumber}"
                            Unit=""
-                           ValueFontSize="18"
+                           ValueFontSize="20"
                            ValueForeground="Blue" />
 
-        <localViews:TempPVCard Grid.Row="3"
-                               Grid.Column="1"
-                               Title="{DynamicResource 電熱01}"
-                               Minimum="0"
-                               Maximum="260"
-                               Unit="°C"
-                               Value="{Binding PLC3.OvenPV1}"
-                               DisplaySection="1"
-                               StepsSource="{Binding PLC3.OvenSV1}" />
+        <localViews:PVStrCard Grid.Row="3"
+                              Grid.Column="1"
+                              Title="{DynamicResource 電熱01}"
+                              SetValue="{Binding PLC3.OvenSV1}"
+                              Value="{Binding PLC3.OvenPV1}"
+                              Unit="°C" />
 
-        <localViews:TempPVCard Grid.Row="3"
-                               Grid.Column="2"
-                               Title="{DynamicResource 電熱02}"
-                               Minimum="0"
-                               Maximum="260"
-                               Unit="°C"
-                               Value="{Binding PLC3.OvenPV2}"
-                               DisplaySection="1"
-                               StepsSource="{Binding PLC3.OvenSV2}" />
-        
-        <localViews:TempPVCard Grid.Row="3"
-                               Grid.Column="3"
-                               Title="{DynamicResource 電熱03}"
-                               Minimum="0"
-                               Maximum="260"
-                               Unit="°C"
-                               Value="{Binding PLC3.OvenPV3}"
-                               DisplaySection="1"
-                               StepsSource="{Binding PLC3.OvenSV3}" />
+        <localViews:PVStrCard Grid.Row="3"
+                              Grid.Column="2"
+                              Title="{DynamicResource 電熱02}"
+                              SetValue="{Binding PLC3.OvenSV2}"
+                              Value="{Binding PLC3.OvenPV2}"
+                              Unit="°C" />
 
-        <localViews:TempPVCard Grid.Row="3"
-                               Grid.Column="4"
-                               Title="{DynamicResource 電熱04}"
-                               Minimum="0"
-                               Maximum="260"
-                               Unit="°C"
-                               Value="{Binding PLC3.OvenPV4}"
-                               DisplaySection="1"
-                               StepsSource="{Binding PLC3.OvenSV4}" />
+        <localViews:PVStrCard Grid.Row="3"
+                              Grid.Column="3"
+                              Title="{DynamicResource 電熱03}"
+                              SetValue="{Binding PLC3.OvenSV3}"
+                              Value="{Binding PLC3.OvenPV3}"
+                              Unit="°C" />
 
-        <localViews:TempPVCard Grid.Row="4"
-                               Grid.Column="1"
-                               Title="{DynamicResource 電熱05}"
-                               Minimum="0"
-                               Maximum="260"
-                               Unit="°C"
-                               Value="{Binding PLC3.OvenPV5}"
-                               DisplaySection="1"
-                               StepsSource="{Binding PLC3.OvenSV5}" />
+        <localViews:PVStrCard Grid.Row="3"
+                              Grid.Column="4"
+                              Title="{DynamicResource 電熱04}"
+                              SetValue="{Binding PLC3.OvenSV4}"
+                              Value="{Binding PLC3.OvenPV4}"
+                              Unit="°C" />
 
-        <localViews:TempPVCard Grid.Row="4"
-                               Grid.Column="2"
-                               Title="{DynamicResource 電熱06}"
-                               Minimum="0"
-                               Maximum="260"
-                               Unit="°C"
-                               Value="{Binding PLC3.OvenPV6}"
-                               DisplaySection="1"
-                               StepsSource="{Binding PLC3.OvenSV6}" />
+        <localViews:PVStrCard Grid.Row="4"
+                              Grid.Column="1"
+                              Title="{DynamicResource 電熱05}"
+                              SetValue="{Binding PLC3.OvenSV5}"
+                              Value="{Binding PLC3.OvenPV5}"
+                              Unit="°C" />
 
-        <localViews:TempPVCard Grid.Row="4"
-                               Grid.Column="3"
-                               Title="{DynamicResource 電熱07}"
-                               Minimum="0"
-                               Maximum="260"
-                               Unit="°C"
-                               Value="{Binding PLC3.OvenPV7}"
-                               DisplaySection="1"
-                               StepsSource="{Binding PLC3.OvenSV7}" />
+        <localViews:PVStrCard Grid.Row="4"
+                              Grid.Column="2"
+                              Title="{DynamicResource 電熱06}"
+                              SetValue="{Binding PLC3.OvenSV6}"
+                              Value="{Binding PLC3.OvenPV6}"
+                              Unit="°C" />
 
-        <localViews:TempPVCard Grid.Row="4"
-                               Grid.Column="4"
-                               Title="{DynamicResource 電熱08}"
-                               Minimum="0"
-                               Maximum="260"
-                               Unit="°C"
-                               Value="{Binding PLC3.OvenPV8}"
-                               DisplaySection="1"
-                               StepsSource="{Binding PLC3.OvenSV8}" />
+        <localViews:PVStrCard Grid.Row="4"
+                              Grid.Column="3"
+                              Title="{DynamicResource 電熱07}"
+                              SetValue="{Binding PLC3.OvenSV7}"
+                              Value="{Binding PLC3.OvenPV7}"
+                              Unit="°C" />
+
+        <localViews:PVStrCard Grid.Row="4"
+                              Grid.Column="4"
+                              Title="{DynamicResource 電熱08}"
+                              SetValue="{Binding PLC3.OvenSV8}"
+                              Value="{Binding PLC3.OvenPV8}"
+                              Unit="°C" />
+
     </Grid>
 
     

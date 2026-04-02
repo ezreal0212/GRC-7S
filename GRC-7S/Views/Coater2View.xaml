@@ -48,7 +48,7 @@
                            Title="{DynamicResource 油墨型號}"
                            Value="{Binding PLC2.InkName}"
                            Unit=""
-                           ValueFontSize="18"
+                           ValueFontSize="20"
                            ValueForeground="Blue" />
 
         <localViews:PVCard Grid.Row="0"
@@ -146,28 +146,22 @@
                            Title="{DynamicResource 料號}"
                            Value="{Binding PLC2.PartNumber}"
                            Unit=""
-                           ValueFontSize="18"
+                           ValueFontSize="20"
                            ValueForeground="Blue" />
-        
-        <localViews:TempPVCard Grid.Row="3"
-                               Grid.Column="1"
-                               Title="{DynamicResource 電熱01}"
-                               Minimum="0"
-                               Maximum="260"
-                               Unit="°C"
-                               Value="{Binding PLC2.OvenPV1}"
-                               DisplaySection="1"
-                               StepsSource="{Binding PLC2.OvenSV1}" />
 
-        <localViews:TempPVCard Grid.Row="3"
-                               Grid.Column="2"
-                               Title="{DynamicResource 電熱02}"
-                               Minimum="0"
-                               Maximum="260"
-                               Unit="°C"
-                               Value="{Binding PLC2.OvenPV2}"
-                               DisplaySection="1"
-                               StepsSource="{Binding PLC2.OvenSV2}" />
+        <localViews:PVStrCard Grid.Row="3"
+                              Grid.Column="1"
+                              Title="{DynamicResource 電熱01}"
+                              SetValue="{Binding PLC2.OvenSV1}"
+                              Value="{Binding PLC2.OvenPV1}"
+                              Unit="°C" />
+
+        <localViews:PVStrCard Grid.Row="3"
+                              Grid.Column="2"
+                              Title="{DynamicResource 電熱02}"
+                              SetValue="{Binding PLC2.OvenSV2}"
+                              Value="{Binding PLC2.OvenPV2}"
+                              Unit="°C" />
 
     </Grid>
 </UserControl>
