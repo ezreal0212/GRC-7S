@@ -199,6 +199,8 @@ namespace GRC7S.ViewModels
             Date2 = Date2.AddMonths(offset);
         }
 
+
+        //這舊的 要等客戶給文件對照
         public string FormattedJsonContent
         {
             get

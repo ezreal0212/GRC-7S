@@ -27,12 +27,12 @@ public partial class Mediator : ObservableObject
          
 
                 // 檢查爐內是否有板
-                if (PLC3.InnerPanelCount > 0)
+                if (PLC2.InnerPanelCount > 0)
             {
-                Log.Warning($"下發配方失敗：爐內有板，數量 = {PLC3.InnerPanelCount}");
+                Log.Warning($"下發配方失敗：爐內有板，數量 = {PLC2.InnerPanelCount}");
                 DialogVM.Show(new Dictionary<Language, string>
             {
-                { Language.CHS, $"爐內有板 {PLC3.InnerPanelCount} 片，請先清線。" }
+                { Language.CHS, $"爐內有板 {PLC2.InnerPanelCount} 片，請先清線。" }
             }, DialogMsgType.Normal);   // 檢查爐內是否有板
             if (PLC1.MesSwitch != 1)
             {
@@ -112,7 +112,7 @@ public partial class Mediator : ObservableObject
     {
         TotalPLCVM.Coater1VM.WriteRecipe(recipe),
         TotalPLCVM.Coater2VM.WriteRecipe(recipe),
-        TotalPLCVM.Coater3VM.WriteRecipe(recipe)
+      
     };
 
         var results = await Task.WhenAll(tasks);
@@ -234,7 +234,7 @@ public partial class Mediator : ObservableObject
     }
 
 
-    //組配方 
+    //組配方 這舊的 要等客戶給文件對照
     private PLCRecipe BuildRecipeFromTask(LotDownLoadData data)
     {
         var recipe = new PLCRecipe
@@ -296,63 +296,63 @@ public partial class Mediator : ObservableObject
                     break;
 
                 // ========== RC2 參數 ==========
-                case "nt_gltb_009":  // RC2墨重誤差值
+                //case "nt_gltb_009":  // RC2墨重誤差值
+                //    recipe.Coater2InkWeightTolerance = val;
+                //    break;
+                //case "nt_gltb_010":  // RC2塗布次數
+                //    recipe.Coater2CoatingTimes = (short)val;
+                //    break;
+                //case "nt_gltb_012":  // RC2塗布速度
+                //    recipe.Coater2CoatingSpeed = val;
+                //    break;
+                //case "nt_gltb_013":  // RC2入料下降速度
+                //    recipe.Coater2FeedingDownSpeed = val;
+                //    break;
+                //case "nt_gltb_014":  // RC2塞孔刮刀壓力
+                //    recipe.Coater2BladePressure1SV = val;
+                //    recipe.Coater2BladePressure2SV = val;
+                //    recipe.Coater2BladePressure3SV = val;
+                //    recipe.Coater2BladePressure4SV = val;
+                //    break;
+                //case "nt_gltb_015":  // RC2烤箱溫度設定
+                //    recipe.Coater2OvenSV1 = val;
+                //    recipe.Coater2OvenSV2 = val;
+                //    break;
+                //case "nt_gltb_028":  // RC2烘烤時間設定
+                //    recipe.Coater2BakingTimeSV = val;
+                //    break;
+
+                // ========== RC3 參數 ==========
+                case "nt_gltb_016":  // RC3墨重誤差值
                     recipe.Coater2InkWeightTolerance = val;
                     break;
-                case "nt_gltb_010":  // RC2塗布次數
+                case "nt_gltb_018":  // RC3塗布次數
                     recipe.Coater2CoatingTimes = (short)val;
                     break;
-                case "nt_gltb_012":  // RC2塗布速度
+                case "nt_gltb_020":  // RC3塗布速度
                     recipe.Coater2CoatingSpeed = val;
                     break;
-                case "nt_gltb_013":  // RC2入料下降速度
+                case "nt_gltb_021":  // RC3入料下降速度
                     recipe.Coater2FeedingDownSpeed = val;
                     break;
-                case "nt_gltb_014":  // RC2塞孔刮刀壓力
+                case "nt_gltb_022":  // RC3塞孔刮刀壓力
                     recipe.Coater2BladePressure1SV = val;
                     recipe.Coater2BladePressure2SV = val;
                     recipe.Coater2BladePressure3SV = val;
                     recipe.Coater2BladePressure4SV = val;
                     break;
-                case "nt_gltb_015":  // RC2烤箱溫度設定
-                    recipe.Coater2OvenSV1 = val;
-                    recipe.Coater2OvenSV2 = val;
-                    break;
-                case "nt_gltb_028":  // RC2烘烤時間設定
+                case "nt_gltb_023":  // RC3烘烤時間設定
                     recipe.Coater2BakingTimeSV = val;
                     break;
-
-                // ========== RC3 參數 ==========
-                case "nt_gltb_016":  // RC3墨重誤差值
-                    recipe.Coater3InkWeightTolerance = val;
-                    break;
-                case "nt_gltb_018":  // RC3塗布次數
-                    recipe.Coater3CoatingTimes = (short)val;
-                    break;
-                case "nt_gltb_020":  // RC3塗布速度
-                    recipe.Coater3CoatingSpeed = val;
-                    break;
-                case "nt_gltb_021":  // RC3入料下降速度
-                    recipe.Coater3FeedingDownSpeed = val;
-                    break;
-                case "nt_gltb_022":  // RC3塞孔刮刀壓力
-                    recipe.Coater3BladePressure1SV = val;
-                    recipe.Coater3BladePressure2SV = val;
-                    recipe.Coater3BladePressure3SV = val;
-                    recipe.Coater3BladePressure4SV = val;
-                    break;
-                case "nt_gltb_023":  // RC3烘烤時間設定
-                    recipe.Coater3BakingTimeSV = val;
-                    break;
                 case "nt_gltb_024":  // RC3烤箱溫度設定
-                    recipe.Coater3OvenSV1 = val;
-                    recipe.Coater3OvenSV2 = val;
-                    recipe.Coater3OvenSV3 = val;
-                    recipe.Coater3OvenSV4 = val;
-                    recipe.Coater3OvenSV5 = val;
-                    recipe.Coater3OvenSV6 = val;
-                    recipe.Coater3OvenSV7 = val;
-                    recipe.Coater3OvenSV8 = val;
+                    recipe.Coater2OvenSV1 = val;
+                    recipe.Coater2OvenSV2 = val;
+                    recipe.Coater2OvenSV3 = val;
+                    recipe.Coater2OvenSV4 = val;
+                    recipe.Coater2OvenSV5 = val;
+                    recipe.Coater2OvenSV6 = val;
+                    recipe.Coater2OvenSV7 = val;
+                    recipe.Coater2OvenSV8 = val;
 
                     break;
             }

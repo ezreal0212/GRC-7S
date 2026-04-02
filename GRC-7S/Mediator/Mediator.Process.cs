@@ -21,8 +21,7 @@ public partial class Mediator : ObservableObject
 
     public Coater1DataModel PLC1 => TotalPLCVM.Coater1VM.Coater1Obj;
     public Coater2DataModel PLC2 => TotalPLCVM.Coater2VM.Coater2Obj;
-    public Coater3DataModel PLC3 => TotalPLCVM.Coater3VM.Coater3Obj;
-
+   
    
 
     private Dictionary<MachineEvent, Action>? _actionHandlers;

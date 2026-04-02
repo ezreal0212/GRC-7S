@@ -113,27 +113,7 @@
                         </i:DataTrigger>
                     </i:Interaction.Triggers>
                 </Border>
-                <Border Grid.Column="4"
-                        Margin="5,0,0,0"
-                        Padding="2,0,2,0"
-                        Background="{DynamicResource ErrorBrush}">
-                    <TextBlock HorizontalAlignment="Center"
-                               VerticalAlignment="Center"
-                               Foreground="{DynamicResource GlyphBrush}"
-                               Text="PLC3" />
-                    <i:Interaction.Triggers>
-                        <i:DataTrigger Binding="{Binding PLC3.ConnectionStatus.CurrentValue, Mode=OneWay}"
-                                       Value="True">
-                            <i:ChangePropertyAction PropertyName="Background"
-                                                    Value="{DynamicResource OKBrush}" />
-                        </i:DataTrigger>
-                        <i:DataTrigger Binding="{Binding PLC3.ConnectionStatus.CurrentValue, Mode=OneWay}"
-                                       Value="False">
-                            <i:ChangePropertyAction PropertyName="Background"
-                                                    Value="{DynamicResource ErrorBrush}" />
-                        </i:DataTrigger>
-                    </i:Interaction.Triggers>
-                </Border>
+               
      
             </Grid>
             

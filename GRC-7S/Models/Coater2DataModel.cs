@@ -87,7 +87,7 @@ public class Coater2DataModel : PLCDataProvider
 
     #region GRC-7S#2 製程資料
 
-    /// <summary> 塗佈次數 (次) </summary>
+    /// <summary> 塗佈次數 (次，範圍 1-99) </summary>
     [PLCData(DataType.D, 220, LogType.StatusVariables)]
     public short CoatingTimes
     {
@@ -95,7 +95,7 @@ public class Coater2DataModel : PLCDataProvider
         set => Set(value);
     }
 
-    /// <summary> 塗佈速度 (M/min /0.1) </summary>
+    /// <summary> 塗佈速度 (M/min /0.1，範圍 5-55) </summary>
     [PLCData(DataType.D, 221, 0.1, LogType.StatusVariables)]
     public double CoatingSpeed
     {
@@ -103,7 +103,8 @@ public class Coater2DataModel : PLCDataProvider
         set => Set(value);
     }
 
-    /// <summary> 板面夾持距離 (mm) </summary>
+
+    /// <summary> 板面夾持距離 (mm，範圍 0-20) </summary>
     [PLCData(DataType.D, 223, LogType.StatusVariables)]
     public short ClampDistance
     {
@@ -119,7 +120,7 @@ public class Coater2DataModel : PLCDataProvider
         set => Set(value);
     }
 
-    /// <summary> 塗佈壓力 (1/100 mm) </summary>
+    /// <summary> 塗佈壓力 (1/100 mm，範圍 -300~0) </summary>
     [PLCData(DataType.D, 225, 0.01, LogType.StatusVariables)]
     public double CoatingPressure
     {
@@ -127,7 +128,7 @@ public class Coater2DataModel : PLCDataProvider
         set => Set(value);
     }
 
-    /// <summary> 拉料速度比 </summary>
+    /// <summary> 拉料速度比 (範圍 -100~100) </summary>
     [PLCData(DataType.D, 226, LogType.StatusVariables)]
     public short PullingSpeedRatio
     {
@@ -135,7 +136,7 @@ public class Coater2DataModel : PLCDataProvider
         set => Set(value);
     }
 
-    /// <summary> 基板厚度 (mm) </summary>
+    /// <summary> 基板厚度 (mm，範圍 0-200) </summary>
     [PLCData(DataType.D, 227, LogType.StatusVariables)]
     public short SubstrateThickness
     {
@@ -143,7 +144,7 @@ public class Coater2DataModel : PLCDataProvider
         set => Set(value);
     }
 
-    /// <summary> 入料下降位置 (mm) </summary>
+    /// <summary> 入料下降位置 (mm，範圍 -60~0) </summary>
     [PLCData(DataType.D, 228, LogType.StatusVariables)]
     public short FeedingDropPosition
     {
@@ -167,6 +168,14 @@ public class Coater2DataModel : PLCDataProvider
         set => Set(value);
     }
 
+    /// <summary> 入料滾輪延遲時間 (/0.1) </summary>
+    [PLCData(DataType.D, 229, 0.1, LogType.StatusVariables)]
+    public double FeedingRollerDelay
+    {
+        get => Get<double>();
+        set => Set(value);
+    }
+
     /// <summary> 入料下降速度 (M/min /0.1) </summary>
     [PLCData(DataType.D, 230, 0.01, LogType.StatusVariables)]
     public double FeedingDropSpeed
@@ -176,13 +185,13 @@ public class Coater2DataModel : PLCDataProvider
     }
 
 
-    /// <summary> 基板寬度 (mm) </summary>
+    /// <summary> 基板寬度 (mm，範圍 480-530) </summary>
     [PLCData(DataType.D, 233, LogType.StatusVariables)]
     public short SubstrateWidth
     {
         get => Get<short>();
         set => Set(value);
-    }
+    }  
 
     /// <summary> 刮刀壓力(1) (kg/cm² /0.01) </summary>
     [PLCData(DataType.D, 100, 0.01, LogType.StatusVariables)]
@@ -239,9 +248,9 @@ public class Coater2DataModel : PLCDataProvider
         get => Get<double>();
         set => Set(value);
     }
- 
+
     /// <summary> 耗電量 (KW/H /0.1) [32 BIT FLOAT] </summary>
-    [PLCData(DataType.D, 1726, 0.1, LogType.StatusVariables)]
+    [PLCData(DataType.D, 14138, 0.1, LogType.StatusVariables)]
     public float PowerConsumption
     {
         get => Get<float>();
@@ -264,11 +273,19 @@ public class Coater2DataModel : PLCDataProvider
         set => Set(value);
     }
 
+    /// <summary> 爐內板數 </summary>
+    [PLCData(DataType.D, 14148, LogType.StatusVariables)]
+    public short InnerPanelCount
+    {
+        get => Get<short>();
+        set => Set(value);
+    }
+
     #endregion
 
-    #region GCP-72A2 溫度
+    #region GCP-78 溫度
 
-    /// <summary> 烘烤時間 (MIN/0.1) </summary>
+    /// <summary> 烘烤時間 (MIN/0.1，範圍 50-999) </summary>
     [PLCData(DataType.D, 2026, 0.1, LogType.StatusVariables)]
     public double BakingTimeSV
     {
@@ -277,7 +294,7 @@ public class Coater2DataModel : PLCDataProvider
     }
 
     /// <summary> 第1段 OvenPV (度C /0.1) </summary>
-    [PLCData(DataType.D, 2500, 0.1, LogType.StatusVariables)]
+    [PLCData(DataType.D, 14120, 0.1, LogType.StatusVariables)]
     public double  OvenPV1
     {
         get => Get<double>();
@@ -285,15 +302,63 @@ public class Coater2DataModel : PLCDataProvider
     }
 
     /// <summary> 第2段 OvenPV (度C /0.1) </summary>
-    [PLCData(DataType.D, 2501, 0.1, LogType.StatusVariables)]
+    [PLCData(DataType.D, 14121, 0.1, LogType.StatusVariables)]
     public double  OvenPV2
     {
         get => Get<double>();
         set => Set(value);
     }
 
+    /// <summary> 第3段 OvenPV (度C /0.1) </summary>
+    [PLCData(DataType.D, 14122, 0.1, LogType.StatusVariables)]
+    public double  OvenPV3
+    {
+        get => Get<double>();
+        set => Set(value);
+    }
+
+    /// <summary> 第4段 OvenPV (度C /0.1) </summary>
+    [PLCData(DataType.D, 14123, 0.1, LogType.StatusVariables)]
+    public double  OvenPV4
+    {
+        get => Get<double>();
+        set => Set(value);
+    }
+
+    /// <summary> 第5段 OvenPV (度C /0.1) </summary>
+    [PLCData(DataType.D, 14124, 0.1, LogType.StatusVariables)]
+    public double  OvenPV5
+    {
+        get => Get<double>();
+        set => Set(value);
+    }
+
+    /// <summary> 第6段 OvenPV (度C /0.1) </summary>
+    [PLCData(DataType.D, 14125, 0.1, LogType.StatusVariables)]
+    public double  OvenPV6
+    {
+        get => Get<double>();
+        set => Set(value);
+    }
+
+    /// <summary> 第7段 OvenPV (度C /0.1) </summary>
+    [PLCData(DataType.D, 14126, 0.1, LogType.StatusVariables)]
+    public double  OvenPV7
+    {
+        get => Get<double>();
+        set => Set(value);
+    }
+
+    /// <summary> 第8段 OvenPV (度C /0.1) </summary>
+    [PLCData(DataType.D, 14127, 0.1, LogType.StatusVariables)]
+    public double  OvenPV8
+    {
+        get => Get<double>();
+        set => Set(value);
+    }
+
     /// <summary> 第1段SV (度C /0.1) </summary>
-    [PLCData(DataType.D, 2600, 0.1, LogType.StatusVariables)]
+    [PLCData(DataType.D, 14010, 0.1, LogType.StatusVariables)]
     public double OvenSV1
     {
         get => Get<double>();
@@ -301,8 +366,56 @@ public class Coater2DataModel : PLCDataProvider
     }
 
     /// <summary> 第2段SV (度C /0.1) </summary>
-    [PLCData(DataType.D, 2601, 0.1, LogType.StatusVariables)]
+    [PLCData(DataType.D, 14011, 0.1, LogType.StatusVariables)]
     public double OvenSV2
+    {
+        get => Get<double>();
+        set => Set(value);
+    }
+
+    /// <summary> 第3段SV (度C /0.1) </summary>
+    [PLCData(DataType.D, 14012, 0.1, LogType.StatusVariables)]
+    public double OvenSV3
+    {
+        get => Get<double>();
+        set => Set(value);
+    }
+
+    /// <summary> 第4段SV (度C /0.1) </summary>
+    [PLCData(DataType.D, 14013, 0.1, LogType.StatusVariables)]
+    public double OvenSV4
+    {
+        get => Get<double>();
+        set => Set(value);
+    }
+
+    /// <summary> 第5段SV (度C /0.1) </summary>
+    [PLCData(DataType.D, 14014, 0.1, LogType.StatusVariables)]
+    public double OvenSV5
+    {
+        get => Get<double>();
+        set => Set(value);
+    }
+
+    /// <summary> 第6段SV (度C /0.1) </summary>
+    [PLCData(DataType.D, 14015, 0.1, LogType.StatusVariables)]
+    public double OvenSV6
+    {
+        get => Get<double>();
+        set => Set(value);
+    }
+
+    /// <summary> 第7段SV (度C /0.1) </summary>
+    [PLCData(DataType.D, 14016, 0.1, LogType.StatusVariables)]
+    public double OvenSV7
+    {
+        get => Get<double>();
+        set => Set(value);
+    }
+
+    /// <summary> 第8段SV (度C /0.1) </summary>
+    [PLCData(DataType.D, 14017, 0.1, LogType.StatusVariables)]
+    public double OvenSV8
     {
         get => Get<double>();
         set => Set(value);
@@ -310,7 +423,7 @@ public class Coater2DataModel : PLCDataProvider
 
     #endregion
 
-    // ==================== 塗佈機警報點位 (PLC2) ====================
+    // ==================== 塗佈機警報點位 (PLC2_F) ====================
     [PLCBit(BitType.F, 0, LogType.Alarm)] public bool PLC2_F000 { get => Get<bool>(); set => Set(value); } // B(涂)涂布压轮左伸出未达定点(000)X7B
     [PLCBit(BitType.F, 1, LogType.Alarm)] public bool PLC2_F001 { get => Get<bool>(); set => Set(value); } // B(涂)涂布压轮右伸出未达定点(001)X7C
     [PLCBit(BitType.F, 2, LogType.Alarm)] public bool PLC2_F002 { get => Get<bool>(); set => Set(value); } // B(涂)涂布压轮左缩回未达定点(002)X7D
@@ -339,7 +452,7 @@ public class Coater2DataModel : PLCDataProvider
     [PLCBit(BitType.F, 25, LogType.Alarm)] public bool PLC2_F025 { get => Get<bool>(); set => Set(value); } // C(涂)拉升降料马达下极限(025)
     [PLCBit(BitType.F, 26, LogType.Alarm)] public bool PLC2_F026 { get => Get<bool>(); set => Set(value); } // C(涂)左涂布滚轮位移后极限(026)
     [PLCBit(BitType.F, 27, LogType.Alarm)] public bool PLC2_F027 { get => Get<bool>(); set => Set(value); } // C(涂)右涂布滚轮位移后极限(027)
-    [PLCBit(BitType.F, 28, LogType.Alarm)] public bool PLC2_F028 { get => Get<bool>(); set => Set(value); } // C(涂)左涂布滚轮位移前极限(028)
+    [PLCBit(BitType.F, 28, LogType.Alarm)] public bool PLC2_F028 { get => Get<bool>(); set => Set(value); } // C(涂)涂布压轮左伸出未达定点(000)
     [PLCBit(BitType.F, 29, LogType.Alarm)] public bool PLC2_F029 { get => Get<bool>(); set => Set(value); } // C(涂)右涂布滚轮位移前极限(029)
     [PLCBit(BitType.F, 30, LogType.Alarm)] public bool PLC2_F030 { get => Get<bool>(); set => Set(value); } // C(涂)安全门1未关(030)X84
     [PLCBit(BitType.F, 31, LogType.Alarm)] public bool PLC2_F031 { get => Get<bool>(); set => Set(value); } // C(涂)安全门2未关(031)X85
@@ -388,130 +501,148 @@ public class Coater2DataModel : PLCDataProvider
     [PLCBit(BitType.F, 74, LogType.Alarm)] public bool PLC2_F074 { get => Get<bool>(); set => Set(value); } // B(涂)板面夹持寻边放板未达定点(074)X0A9
     [PLCBit(BitType.F, 75, LogType.Alarm)] public bool PLC2_F075 { get => Get<bool>(); set => Set(value); } // B(涂)拉料寻边机构寻边SENSOR异常(075)X8D,X8C
     [PLCBit(BitType.F, 76, LogType.Alarm)] public bool PLC2_F076 { get => Get<bool>(); set => Set(value); } // B(涂)板面夹板侦测SENSOR异常(076)X0AA,X0AB
-    [PLCBit(BitType.F, 77, LogType.Alarm)] public bool PLC2_F077 { get => Get<bool>(); set => Set(value); } // B(涂)进料拍板马达前极限(077)
-    [PLCBit(BitType.F, 78, LogType.Alarm)] public bool PLC2_F078 { get => Get<bool>(); set => Set(value); } // B(涂)进料拍板马达后极限(078)
-    [PLCBit(BitType.F, 79, LogType.Alarm)] public bool PLC2_F079 { get => Get<bool>(); set => Set(value); } // A(涂)墨重异常(079)
-    [PLCBit(BitType.F, 80, LogType.Alarm)] public bool PLC2_F080 { get => Get<bool>(); set => Set(value); } // B(涂)入料旋臂旋转未达定点(080)
-    [PLCBit(BitType.F, 81, LogType.Alarm)] public bool PLC2_F081 { get => Get<bool>(); set => Set(value); } // B(涂)入料旋臂马达INV.1异常(081)
-    [PLCBit(BitType.F, 82, LogType.Alarm)] public bool PLC2_F082 { get => Get<bool>(); set => Set(value); } // B(涂)入料旋臂夹爪夹板未达定点(082)
-    [PLCBit(BitType.F, 83, LogType.Alarm)] public bool PLC2_F083 { get => Get<bool>(); set => Set(value); } // B(涂)入料旋臂夹爪放板未达定点(083)
-    [PLCBit(BitType.F, 86, LogType.Alarm)] public bool PLC2_F086 { get => Get<bool>(); set => Set(value); } // B(涂)入料横移夹爪伸出未达定点(086)
-    [PLCBit(BitType.F, 87, LogType.Alarm)] public bool PLC2_F087 { get => Get<bool>(); set => Set(value); } // B(涂)入料横移夹爪缩回未达定点(087)
+    [PLCBit(BitType.F, 77, LogType.Alarm)] public bool PLC2_F077 { get => Get<bool>(); set => Set(value); } // C(涂)进料拍板马达前极限(077)
+    [PLCBit(BitType.F, 78, LogType.Alarm)] public bool PLC2_F078 { get => Get<bool>(); set => Set(value); } // C(涂)进料拍板马达后极限(078)
+    [PLCBit(BitType.F, 79, LogType.Alarm)] public bool PLC2_F079 { get => Get<bool>(); set => Set(value); } // C(涂)墨重异常(079)
+    [PLCBit(BitType.F, 80, LogType.Alarm)] public bool PLC2_F080 { get => Get<bool>(); set => Set(value); } // B(涂)进料翻板座水平未达定点(080)X0B0+X0B1
+    [PLCBit(BitType.F, 81, LogType.Alarm)] public bool PLC2_F081 { get => Get<bool>(); set => Set(value); } // B(涂)进料翻板座垂直未达定点(081)X0B2+X0B3
+    [PLCBit(BitType.F, 82, LogType.Alarm)] public bool PLC2_F082 { get => Get<bool>(); set => Set(value); } // B(涂)进料翻板夹爪夹板未达定点(082)X0B6
+    [PLCBit(BitType.F, 83, LogType.Alarm)] public bool PLC2_F083 { get => Get<bool>(); set => Set(value); } // B(涂)进料翻板夹爪放板未达定点(083)X0B7
+    [PLCBit(BitType.F, 84, LogType.Alarm)] public bool PLC2_F084 { get => Get<bool>(); set => Set(value); } // B(涂)进料翻板夹座上升未达定点(084)X0B4
+    [PLCBit(BitType.F, 85, LogType.Alarm)] public bool PLC2_F085 { get => Get<bool>(); set => Set(value); } // B(涂)进料翻板夹座下降未达定点(085)X0B5
+    [PLCBit(BitType.F, 86, LogType.Alarm)] public bool PLC2_F086 { get => Get<bool>(); set => Set(value); } // B(涂)入料横移夹爪伸出未达定点(086)X0C2
+    [PLCBit(BitType.F, 87, LogType.Alarm)] public bool PLC2_F087 { get => Get<bool>(); set => Set(value); } // B(涂)入料横移夹爪缩回未达定点(087)X0C3
     [PLCBit(BitType.F, 88, LogType.Alarm)] public bool PLC2_F088 { get => Get<bool>(); set => Set(value); } // B(涂)入料横移伺服马达异常(088)
     [PLCBit(BitType.F, 89, LogType.Alarm)] public bool PLC2_F089 { get => Get<bool>(); set => Set(value); } // B(涂)入料升降伺服马达异常(089)
-    [PLCBit(BitType.F, 90, LogType.Alarm)] public bool PLC2_F090 { get => Get<bool>(); set => Set(value); } // B(涂)入料横移夹爪夹板未达定点(090)
-    [PLCBit(BitType.F, 91, LogType.Alarm)] public bool PLC2_F091 { get => Get<bool>(); set => Set(value); } // B(涂)入料横移夹爪放板未达定点(091)
+    [PLCBit(BitType.F, 90, LogType.Alarm)] public bool PLC2_F090 { get => Get<bool>(); set => Set(value); } // B(涂)入料横移夹爪夹板未达定点(090)X0C0
+    [PLCBit(BitType.F, 91, LogType.Alarm)] public bool PLC2_F091 { get => Get<bool>(); set => Set(value); } // B(涂)入料横移夹爪放板未达定点(091)X0C1
     [PLCBit(BitType.F, 92, LogType.Alarm)] public bool PLC2_F092 { get => Get<bool>(); set => Set(value); } // B(涂)后秤重夹爪开爪未达定点(092)X0CA
     [PLCBit(BitType.F, 93, LogType.Alarm)] public bool PLC2_F093 { get => Get<bool>(); set => Set(value); } // B(涂)后秤重夹爪夹持未达定点(093)X0CB
     [PLCBit(BitType.F, 94, LogType.Alarm)] public bool PLC2_F094 { get => Get<bool>(); set => Set(value); } // B(涂)后秤重夹爪上升未达定点(094)X0C8
     [PLCBit(BitType.F, 95, LogType.Alarm)] public bool PLC2_F095 { get => Get<bool>(); set => Set(value); } // B(涂)后秤重夹爪下降未达定点(095)X0C9
     [PLCBit(BitType.F, 96, LogType.Alarm)] public bool PLC2_F096 { get => Get<bool>(); set => Set(value); } // B(涂)后秤重升降导轨夹未达定点(096)X0CC
     [PLCBit(BitType.F, 97, LogType.Alarm)] public bool PLC2_F097 { get => Get<bool>(); set => Set(value); } // B(涂)后秤重升降导轨放未达定点(097)X0CD
-    [PLCBit(BitType.F, 98, LogType.Alarm)] public bool PLC2_F098 { get => Get<bool>(); set => Set(value); } // B(涂)入料横移伺服马达前极限(098)
-    [PLCBit(BitType.F, 99, LogType.Alarm)] public bool PLC2_F099 { get => Get<bool>(); set => Set(value); } // B(涂)入料横移伺服马达后极限(099)
-    [PLCBit(BitType.F, 100, LogType.Alarm)] public bool PLC2_F100 { get => Get<bool>(); set => Set(value); } // B(涂)入料升降伺服马达上极限(100)
-    [PLCBit(BitType.F, 101, LogType.Alarm)] public bool PLC2_F101 { get => Get<bool>(); set => Set(value); } // B(涂)入料升降伺服马达下极限(101)
-    [PLCBit(BitType.F, 102, LogType.Alarm)] public bool PLC2_F102 { get => Get<bool>(); set => Set(value); } // B(涂)入料横移夹爪夹板异常(102)
-    [PLCBit(BitType.F, 103, LogType.Alarm)] public bool PLC2_F103 { get => Get<bool>(); set => Set(value); } // B(涂)入料旋臂马达INV.1异常(103)
+    [PLCBit(BitType.F, 98, LogType.Alarm)] public bool PLC2_F098 { get => Get<bool>(); set => Set(value); } // C(涂)入料横移伺服马达前极限(098)
+    [PLCBit(BitType.F, 99, LogType.Alarm)] public bool PLC2_F099 { get => Get<bool>(); set => Set(value); } // C(涂)入料横移伺服马达后极限(099)
+    [PLCBit(BitType.F, 100, LogType.Alarm)] public bool PLC2_F100 { get => Get<bool>(); set => Set(value); } // C(涂)入料升降伺服马达上极限(100)
+    [PLCBit(BitType.F, 101, LogType.Alarm)] public bool PLC2_F101 { get => Get<bool>(); set => Set(value); } // C(涂)入料升降伺服马达下极限(101)
+    [PLCBit(BitType.F, 102, LogType.Alarm)] public bool PLC2_F102 { get => Get<bool>(); set => Set(value); } // B(涂)入料横移夹爪夹板异常(102)X0C4,X0C5
+    [PLCBit(BitType.F, 103, LogType.Alarm)] public bool PLC2_F103 { get => Get<bool>(); set => Set(value); } // B(涂)进料翻转夹板侦测异常(103)X0BA,X0BB
     [PLCBit(BitType.F, 104, LogType.Alarm)] public bool PLC2_F104 { get => Get<bool>(); set => Set(value); } // C(涂)安全门4未关(104)X87
     [PLCBit(BitType.F, 105, LogType.Alarm)] public bool PLC2_F105 { get => Get<bool>(); set => Set(value); } // B(涂)转接旋臂夹爪夹板未达定点(105)X0D1
     [PLCBit(BitType.F, 106, LogType.Alarm)] public bool PLC2_F106 { get => Get<bool>(); set => Set(value); } // B(涂)转接旋臂夹爪放板未达定点(106)X0D0
     [PLCBit(BitType.F, 107, LogType.Alarm)] public bool PLC2_F107 { get => Get<bool>(); set => Set(value); } // B(涂)拉料夹边夹爪夹板异常(107)X8C,X8D
-    [PLCBit(BitType.F, 108, LogType.Alarm)] public bool PLC2_F108 { get => Get<bool>(); set => Set(value); } // B(涂)入料旋臂旋转未达定点(108)
     [PLCBit(BitType.F, 109, LogType.Alarm)] public bool PLC2_F109 { get => Get<bool>(); set => Set(value); } // B(涂)转接旋臂左夹爪夹板异常(109)X0D2
     [PLCBit(BitType.F, 110, LogType.Alarm)] public bool PLC2_F110 { get => Get<bool>(); set => Set(value); } // B(涂)转接旋臂右夹爪夹板异常(110)X0D3
     [PLCBit(BitType.F, 111, LogType.Alarm)] public bool PLC2_F111 { get => Get<bool>(); set => Set(value); } // B(涂)转接旋臂旋转未达定点(111)X6D,X6E,X6F
     [PLCBit(BitType.F, 112, LogType.Alarm)] public bool PLC2_F112 { get => Get<bool>(); set => Set(value); } // B(涂)转接横移伺服马达异常(112)
     [PLCBit(BitType.F, 113, LogType.Alarm)] public bool PLC2_F113 { get => Get<bool>(); set => Set(value); } // B(涂)转接升降伺服马达异常(113)
-    [PLCBit(BitType.F, 114, LogType.Alarm)] public bool PLC2_F114 { get => Get<bool>(); set => Set(value); } // B(涂)转接横移伺服马达前极限(114)
-    [PLCBit(BitType.F, 115, LogType.Alarm)] public bool PLC2_F115 { get => Get<bool>(); set => Set(value); } // B(涂)转接横移伺服马达后极限(115)
-    [PLCBit(BitType.F, 116, LogType.Alarm)] public bool PLC2_F116 { get => Get<bool>(); set => Set(value); } // B(涂)转接升降伺服马达上极限(116)
-    [PLCBit(BitType.F, 117, LogType.Alarm)] public bool PLC2_F117 { get => Get<bool>(); set => Set(value); } // B(涂)转接升降伺服马达下极限(117)
+    [PLCBit(BitType.F, 114, LogType.Alarm)] public bool PLC2_F114 { get => Get<bool>(); set => Set(value); } // C(涂)转接横移伺服马达前极限(114)
+    [PLCBit(BitType.F, 115, LogType.Alarm)] public bool PLC2_F115 { get => Get<bool>(); set => Set(value); } // C(涂)转接横移伺服马达后极限(115)
+    [PLCBit(BitType.F, 116, LogType.Alarm)] public bool PLC2_F116 { get => Get<bool>(); set => Set(value); } // C(涂)转接升降伺服马达上极限(116)
+    [PLCBit(BitType.F, 117, LogType.Alarm)] public bool PLC2_F117 { get => Get<bool>(); set => Set(value); } // C(涂)转接升降伺服马达下极限(117)
     [PLCBit(BitType.F, 118, LogType.Alarm)] public bool PLC2_F118 { get => Get<bool>(); set => Set(value); } // B(涂)拉料夹边夹爪外移未达定点(118)X0D4,X0D5
     [PLCBit(BitType.F, 119, LogType.Alarm)] public bool PLC2_F119 { get => Get<bool>(); set => Set(value); } // B(涂)拉料夹边夹爪缩回未达定点(119)X0D6,X0D7
     [PLCBit(BitType.F, 120, LogType.Alarm)] public bool PLC2_F120 { get => Get<bool>(); set => Set(value); } // B(涂)拉料夹边夹爪上升未达定点(120)X0D8+X0D9
     [PLCBit(BitType.F, 121, LogType.Alarm)] public bool PLC2_F121 { get => Get<bool>(); set => Set(value); } // B(涂)拉料夹边夹爪下降未达定点(121)X0DA+X0DB
     [PLCBit(BitType.F, 122, LogType.Alarm)] public bool PLC2_F122 { get => Get<bool>(); set => Set(value); } // C(涂)滚轮使用已达设定片数(122)
-    [PLCBit(BitType.F, 123, LogType.Alarm)] public bool PLC2_F123 { get => Get<bool>(); set => Set(value); } // A(涂)进炉掉板异常(123)
-    [PLCBit(BitType.F, 124, LogType.Alarm)] public bool PLC2_F124 { get => Get<bool>(); set => Set(value); } // B(涂)滚轮未校正，请校正(124)
+    [PLCBit(BitType.F, 123, LogType.Alarm)] public bool PLC2_F123 { get => Get<bool>(); set => Set(value); } // A(涂)进炉掉板异常(123)X0D2+X0D3
+    [PLCBit(BitType.F, 124, LogType.Alarm)] public bool PLC2_F124 { get => Get<bool>(); set => Set(value); } // C(涂)滚轮未校正，请校正(124)
     [PLCBit(BitType.F, 125, LogType.Alarm)] public bool PLC2_F125 { get => Get<bool>(); set => Set(value); } // B(涂)前秤重夹爪异常(125)
     [PLCBit(BitType.F, 126, LogType.Alarm)] public bool PLC2_F126 { get => Get<bool>(); set => Set(value); } // B(涂)后秤重夹爪异常(126)
     [PLCBit(BitType.F, 128, LogType.Alarm)] public bool PLC2_F128 { get => Get<bool>(); set => Set(value); } // B(涂)滚轮校正异常(128)
     [PLCBit(BitType.F, 129, LogType.Alarm)] public bool PLC2_F129 { get => Get<bool>(); set => Set(value); } // B(涂)下寻边寻边异常(129)
     [PLCBit(BitType.F, 131, LogType.Alarm)] public bool PLC2_F131 { get => Get<bool>(); set => Set(value); } // C(涂)塞孔刮刀使用片数到达(131)
-    [PLCBit(BitType.F, 132, LogType.Alarm)] public bool PLC2_F132 { get => Get<bool>(); set => Set(value); } // B(涂)D.BAR使用时数到达(132)
-    [PLCBit(BitType.F, 133, LogType.Alarm)] public bool PLC2_F133 { get => Get<bool>(); set => Set(value); } // B(涂)侧刮刀使用时数到达(133)
-    [PLCBit(BitType.F, 134, LogType.Alarm)] public bool PLC2_F134 { get => Get<bool>(); set => Set(value); } // B_PC断线中(134)
-    [PLCBit(BitType.F, 140, LogType.Alarm)] public bool PLC2_F140 { get => Get<bool>(); set => Set(value); } // B(涂)滚轮使用已达设定片数(140)
-    [PLCBit(BitType.F, 141, LogType.Alarm)] public bool PLC2_F141 { get => Get<bool>(); set => Set(value); } // C(涂)前D BAR油墨低液位警报(141)
-    [PLCBit(BitType.F, 142, LogType.Alarm)] public bool PLC2_F142 { get => Get<bool>(); set => Set(value); } // C(涂)后D BAR油墨低液位警报(142)
+    [PLCBit(BitType.F, 132, LogType.Alarm)] public bool PLC2_F132 { get => Get<bool>(); set => Set(value); } // C(涂)D.BAR使用时数到达(132)
+    [PLCBit(BitType.F, 133, LogType.Alarm)] public bool PLC2_F133 { get => Get<bool>(); set => Set(value); } // C(涂)侧刮刀使用时数到达(133)
+    [PLCBit(BitType.F, 134, LogType.Alarm)] public bool PLC2_F134 { get => Get<bool>(); set => Set(value); } // C_PC断线中(134)
+    [PLCBit(BitType.F, 135, LogType.Alarm)] public bool PLC2_F135 { get => Get<bool>(); set => Set(value); } // B(涂)下料升降伺服马达异常(135)
+    [PLCBit(BitType.F, 136, LogType.Alarm)] public bool PLC2_F136 { get => Get<bool>(); set => Set(value); } // C(涂)下料升降伺服马达上极限(136)
+    [PLCBit(BitType.F, 137, LogType.Alarm)] public bool PLC2_F137 { get => Get<bool>(); set => Set(value); } // C(涂)下料升降伺服马达下极限(137)
+    [PLCBit(BitType.F, 138, LogType.Alarm)] public bool PLC2_F138 { get => Get<bool>(); set => Set(value); } // B(涂)下料横移伺服马达异常(138)
+    [PLCBit(BitType.F, 139, LogType.Alarm)] public bool PLC2_F139 { get => Get<bool>(); set => Set(value); } // C(涂)下料横移伺服马达前极限(139)
+    [PLCBit(BitType.F, 140, LogType.Alarm)] public bool PLC2_F140 { get => Get<bool>(); set => Set(value); } // C(涂)下料横移伺服马达后极限(140)
+    [PLCBit(BitType.F, 141, LogType.Alarm)] public bool PLC2_F141 { get => Get<bool>(); set => Set(value); } // C(涂)前D BAR油墨低液位警报(141)X8E
+    [PLCBit(BitType.F, 142, LogType.Alarm)] public bool PLC2_F142 { get => Get<bool>(); set => Set(value); } // C(涂)后D BAR油墨低液位警报(142)X8F
 
-    // ==================== 夾爐警報點位 (PLC2_M2xxx) ====================
-    [PLCBit(BitType.M, 2501, LogType.Alarm)] public bool PLC2_M2501 { get => Get<bool>(); set => Set(value); } // B(夹)主传动INV.3异常(601)
+    // ==================== 夾爐警報點位 (PLC2_M) ====================
+    [PLCBit(BitType.M, 66, LogType.Alarm)] public bool PLC2_M0066 { get => Get<bool>(); set => Set(value); } // C_维修保养中
+    [PLCBit(BitType.M, 67, LogType.Alarm)] public bool PLC2_M0067 { get => Get<bool>(); set => Set(value); } // C_後方板架记忆有料无法步进一行程(67)
+    [PLCBit(BitType.M, 68, LogType.Alarm)] public bool PLC2_M0068 { get => Get<bool>(); set => Set(value); } // C_出料板架有料记忆手动清除
+    [PLCBit(BitType.M, 3671, LogType.Alarm)] public bool PLC2_M3671 { get => Get<bool>(); set => Set(value); } // C_涂布轮校正完成
+    [PLCBit(BitType.M, 2501, LogType.Alarm)] public bool PLC2_M2501 { get => Get<bool>(); set => Set(value); } // B(夹)主传动INV.3异常(601)X20D
     [PLCBit(BitType.M, 2502, LogType.Alarm)] public bool PLC2_M2502 { get => Get<bool>(); set => Set(value); } // B(夹)主传动步进异常(602)
-    [PLCBit(BitType.M, 2503, LogType.Alarm)] public bool PLC2_M2503 { get => Get<bool>(); set => Set(value); } // A(夹)上传动逾时未运转(603)
-    [PLCBit(BitType.M, 2504, LogType.Alarm)] public bool PLC2_M2504 { get => Get<bool>(); set => Set(value); } // A(夹)上传动卡板异常(604)
+    [PLCBit(BitType.M, 2503, LogType.Alarm)] public bool PLC2_M2503 { get => Get<bool>(); set => Set(value); } // B(夹)上传动逾时未运转(603)
+    [PLCBit(BitType.M, 2504, LogType.Alarm)] public bool PLC2_M2504 { get => Get<bool>(); set => Set(value); } // A(夹)上传动卡板异常(604)X207
     [PLCBit(BitType.M, 2505, LogType.Alarm)] public bool PLC2_M2505 { get => Get<bool>(); set => Set(value); } // B(夹)上传动强制运转模式(605)
     [PLCBit(BitType.M, 2506, LogType.Alarm)] public bool PLC2_M2506 { get => Get<bool>(); set => Set(value); } // B(夹)进料动作逾时(606)
-    [PLCBit(BitType.M, 2507, LogType.Alarm)] public bool PLC2_M2507 { get => Get<bool>(); set => Set(value); } // B(夹)进料机构开爪定点异常(607)
-    [PLCBit(BitType.M, 2508, LogType.Alarm)] public bool PLC2_M2508 { get => Get<bool>(); set => Set(value); } // B(夹)进料机构夹持定点异常(608)
-    [PLCBit(BitType.M, 2509, LogType.Alarm)] public bool PLC2_M2509 { get => Get<bool>(); set => Set(value); } // B(夹)出料机构开爪定点异常(609)
-    [PLCBit(BitType.M, 2510, LogType.Alarm)] public bool PLC2_M2510 { get => Get<bool>(); set => Set(value); } // B(夹)出料机构夹持定点异常(610)
-    [PLCBit(BitType.M, 2511, LogType.Alarm)] public bool PLC2_M2511 { get => Get<bool>(); set => Set(value); } // B(夹)自动给油油位不足(611)
-    [PLCBit(BitType.M, 2512, LogType.Alarm)] public bool PLC2_M2512 { get => Get<bool>(); set => Set(value); } // B(夹)自动给油帮浦过载异常(612)
-    [PLCBit(BitType.M, 2513, LogType.Alarm)] public bool PLC2_M2513 { get => Get<bool>(); set => Set(value); } // B(夹)未达原点无法启动(613)
-    [PLCBit(BitType.M, 2514, LogType.Alarm)] public bool PLC2_M2514 { get => Get<bool>(); set => Set(value); } // A(夹)张力气缸压力异常(614)
-    [PLCBit(BitType.M, 2515, LogType.Alarm)] public bool PLC2_M2515 { get => Get<bool>(); set => Set(value); } // B(夹)主进气压力异常(615)
-    [PLCBit(BitType.M, 2516, LogType.Alarm)] public bool PLC2_M2516 { get => Get<bool>(); set => Set(value); } // B(夹)急停复归要求(616)
-    [PLCBit(BitType.M, 2517, LogType.Alarm)] public bool PLC2_M2517 { get => Get<bool>(); set => Set(value); } // A(夹)紧急停止开关压下(617)
-    [PLCBit(BitType.M, 2518, LogType.Alarm)] public bool PLC2_M2518 { get => Get<bool>(); set => Set(value); } // C(夹)安全门1未关(618)
-    [PLCBit(BitType.M, 2519, LogType.Alarm)] public bool PLC2_M2519 { get => Get<bool>(); set => Set(value); } // C(夹)安全门2未关(619)
+    [PLCBit(BitType.M, 2507, LogType.Alarm)] public bool PLC2_M2507 { get => Get<bool>(); set => Set(value); } // B(夹)进料机构开爪定点异常(607)X202+X280
+    [PLCBit(BitType.M, 2508, LogType.Alarm)] public bool PLC2_M2508 { get => Get<bool>(); set => Set(value); } // B(夹)进料机构夹持定点异常(608)X203+X281
+    [PLCBit(BitType.M, 2509, LogType.Alarm)] public bool PLC2_M2509 { get => Get<bool>(); set => Set(value); } // B(夹)出料机构开爪定点异常(609)X205+X282
+    [PLCBit(BitType.M, 2510, LogType.Alarm)] public bool PLC2_M2510 { get => Get<bool>(); set => Set(value); } // B(夹)出料机构夹持定点异常(610)X206+X283
+    [PLCBit(BitType.M, 2511, LogType.Alarm)] public bool PLC2_M2511 { get => Get<bool>(); set => Set(value); } // B(夹)自动给油油位不足(611)X209
+    [PLCBit(BitType.M, 2512, LogType.Alarm)] public bool PLC2_M2512 { get => Get<bool>(); set => Set(value); } // B(夹)自动给油帮浦过载异常(612)X20E
+    [PLCBit(BitType.M, 2513, LogType.Alarm)] public bool PLC2_M2513 { get => Get<bool>(); set => Set(value); } // C(夹)未达原点无法启动(613)
+    [PLCBit(BitType.M, 2514, LogType.Alarm)] public bool PLC2_M2514 { get => Get<bool>(); set => Set(value); } // A(夹)张力气缸压力异常(614)X204
+    [PLCBit(BitType.M, 2515, LogType.Alarm)] public bool PLC2_M2515 { get => Get<bool>(); set => Set(value); } // A(夹)主进气压力异常(615)X208
+    [PLCBit(BitType.M, 2516, LogType.Alarm)] public bool PLC2_M2516 { get => Get<bool>(); set => Set(value); } // C(夹)急停复归要求(616)
+    [PLCBit(BitType.M, 2517, LogType.Alarm)] public bool PLC2_M2517 { get => Get<bool>(); set => Set(value); } // C(夹)紧急停止1开关压下(617)X210
+    [PLCBit(BitType.M, 2518, LogType.Alarm)] public bool PLC2_M2518 { get => Get<bool>(); set => Set(value); } // C(夹)安全门1未关(618)X224
+    [PLCBit(BitType.M, 2519, LogType.Alarm)] public bool PLC2_M2519 { get => Get<bool>(); set => Set(value); } // C(夹)安全门2未关(619)X225
     [PLCBit(BitType.M, 2520, LogType.Alarm)] public bool PLC2_M2520 { get => Get<bool>(); set => Set(value); } // B(夹)第1-1加热风车过载(620)X218
     [PLCBit(BitType.M, 2521, LogType.Alarm)] public bool PLC2_M2521 { get => Get<bool>(); set => Set(value); } // B(夹)第1段低温警报(621)
-    [PLCBit(BitType.M, 2522, LogType.Alarm)] public bool PLC2_M2522 { get => Get<bool>(); set => Set(value); } // B(夹)第1段温控器超温(622)
-    [PLCBit(BitType.M, 2523, LogType.Alarm)] public bool PLC2_M2523 { get => Get<bool>(); set => Set(value); } // B(夹)第1段OTP超温(623)
+    [PLCBit(BitType.M, 2522, LogType.Alarm)] public bool PLC2_M2522 { get => Get<bool>(); set => Set(value); } // B(夹)第1段温控器超温(622)X21B
+    [PLCBit(BitType.M, 2523, LogType.Alarm)] public bool PLC2_M2523 { get => Get<bool>(); set => Set(value); } // B(夹)第1-1 OTP超温(623)X21C
     [PLCBit(BitType.M, 2524, LogType.Alarm)] public bool PLC2_M2524 { get => Get<bool>(); set => Set(value); } // B(夹)第2-1加热风车过载(624)X228
     [PLCBit(BitType.M, 2525, LogType.Alarm)] public bool PLC2_M2525 { get => Get<bool>(); set => Set(value); } // B(夹)第2段低温警报(625)
-    [PLCBit(BitType.M, 2526, LogType.Alarm)] public bool PLC2_M2526 { get => Get<bool>(); set => Set(value); } // B(夹)第2段温控器超温(626)
-    [PLCBit(BitType.M, 2527, LogType.Alarm)] public bool PLC2_M2527 { get => Get<bool>(); set => Set(value); } // B(夹)第2段OTP超温(627)
-    [PLCBit(BitType.M, 2528, LogType.Alarm)] public bool PLC2_M2528 { get => Get<bool>(); set => Set(value); } // B(夹)第1段循环风车INV.1异常(628)
-    [PLCBit(BitType.M, 2529, LogType.Alarm)] public bool PLC2_M2529 { get => Get<bool>(); set => Set(value); } // B(夹)第2段循环风车INV.2异常(629)
-    [PLCBit(BitType.M, 2532, LogType.Alarm)] public bool PLC2_M2532 { get => Get<bool>(); set => Set(value); } // B(夹)集尘风车过载(632)
+    [PLCBit(BitType.M, 2526, LogType.Alarm)] public bool PLC2_M2526 { get => Get<bool>(); set => Set(value); } // B(夹)第2段温控器超温(626)X22B
+    [PLCBit(BitType.M, 2527, LogType.Alarm)] public bool PLC2_M2527 { get => Get<bool>(); set => Set(value); } // B(夹)第2-1 OTP超温(627)X22C
+    [PLCBit(BitType.M, 2528, LogType.Alarm)] public bool PLC2_M2528 { get => Get<bool>(); set => Set(value); } // B(夹)第1段循环风车INV.1异常(628)X219
+    [PLCBit(BitType.M, 2529, LogType.Alarm)] public bool PLC2_M2529 { get => Get<bool>(); set => Set(value); } // B(夹)第2段循环风车INV.2异常(629)X229
+    [PLCBit(BitType.M, 2530, LogType.Alarm)] public bool PLC2_M2530 { get => Get<bool>(); set => Set(value); } // B(夹)第(1)段加热NFB跳脱检知(630)X21D
+    [PLCBit(BitType.M, 2531, LogType.Alarm)] public bool PLC2_M2531 { get => Get<bool>(); set => Set(value); } // B(夹)第(2)段加热NFB跳脱检知(631)X22D
+    [PLCBit(BitType.M, 2532, LogType.Alarm)] public bool PLC2_M2532 { get => Get<bool>(); set => Set(value); } // B(夹)集尘风车过载(632)X215
     [PLCBit(BitType.M, 2533, LogType.Alarm)] public bool PLC2_M2533 { get => Get<bool>(); set => Set(value); } // B(夹)出料旋臂旋转马达INV.4异常(633)
     [PLCBit(BitType.M, 2534, LogType.Alarm)] public bool PLC2_M2534 { get => Get<bool>(); set => Set(value); } // B(夹)出料旋臂上升未达定点(634)
     [PLCBit(BitType.M, 2535, LogType.Alarm)] public bool PLC2_M2535 { get => Get<bool>(); set => Set(value); } // B(夹)出料旋臂下降未达定点(635)
     [PLCBit(BitType.M, 2536, LogType.Alarm)] public bool PLC2_M2536 { get => Get<bool>(); set => Set(value); } // B(夹)出料旋臂伸出未达定点(636)
     [PLCBit(BitType.M, 2537, LogType.Alarm)] public bool PLC2_M2537 { get => Get<bool>(); set => Set(value); } // B(夹)出料旋臂缩回未达定点(637)
-    [PLCBit(BitType.M, 2538, LogType.Alarm)] public bool PLC2_M2538 { get => Get<bool>(); set => Set(value); } // B(夹)出料旋臂夹爪夹板未达定点(638)
-    [PLCBit(BitType.M, 2539, LogType.Alarm)] public bool PLC2_M2539 { get => Get<bool>(); set => Set(value); } // B(夹)出料旋臂夹爪放板未达定点(639)
-    [PLCBit(BitType.M, 2540, LogType.Alarm)] public bool PLC2_M2540 { get => Get<bool>(); set => Set(value); } // B(夹)出料旋臂左夹爪夹板异常(640)
-    [PLCBit(BitType.M, 2541, LogType.Alarm)] public bool PLC2_M2541 { get => Get<bool>(); set => Set(value); } // B(夹)出料旋臂右夹爪夹板异常(641)
-    [PLCBit(BitType.M, 2542, LogType.Alarm)] public bool PLC2_M2542 { get => Get<bool>(); set => Set(value); } // B(夹)进料开爪压板伸未达定点(642)
-    [PLCBit(BitType.M, 2543, LogType.Alarm)] public bool PLC2_M2543 { get => Get<bool>(); set => Set(value); } // B(夹)进料开爪压板缩未达定点(643)
-    [PLCBit(BitType.M, 2544, LogType.Alarm)] public bool PLC2_M2544 { get => Get<bool>(); set => Set(value); } // B(夹)出料开爪压板伸未达定点(644)
-    [PLCBit(BitType.M, 2545, LogType.Alarm)] public bool PLC2_M2545 { get => Get<bool>(); set => Set(value); } // B(夹)出料开爪压板缩未达定点(645)
-    [PLCBit(BitType.M, 2546, LogType.Alarm)] public bool PLC2_M2546 { get => Get<bool>(); set => Set(value); } // B(夹)电源相序异常(646)
-    [PLCBit(BitType.M, 2547, LogType.Alarm)] public bool PLC2_M2547 { get => Get<bool>(); set => Set(value); } // B(夹)<客户端>排风系统未运转(647)
-    [PLCBit(BitType.M, 2548, LogType.Alarm)] public bool PLC2_M2548 { get => Get<bool>(); set => Set(value); } // B(夹)水平校正负极限(648)
-    [PLCBit(BitType.M, 2549, LogType.Alarm)] public bool PLC2_M2549 { get => Get<bool>(); set => Set(value); } // B(夹)水平校正正极限(649)
-    [PLCBit(BitType.M, 2550, LogType.Alarm)] public bool PLC2_M2550 { get => Get<bool>(); set => Set(value); } // B(夹)水平校正夹板未达定点(650)
-    [PLCBit(BitType.M, 2551, LogType.Alarm)] public bool PLC2_M2551 { get => Get<bool>(); set => Set(value); } // B(夹)水平校正放板未达定点(651)
+    [PLCBit(BitType.M, 2538, LogType.Alarm)] public bool PLC2_M2538 { get => Get<bool>(); set => Set(value); } // B(夹)出料旋臂夹爪夹板未达定点(638)X23B
+    [PLCBit(BitType.M, 2539, LogType.Alarm)] public bool PLC2_M2539 { get => Get<bool>(); set => Set(value); } // B(夹)出料旋臂夹爪放板未达定点(639)X23A
+    [PLCBit(BitType.M, 2540, LogType.Alarm)] public bool PLC2_M2540 { get => Get<bool>(); set => Set(value); } // B(夹)出料旋臂左夹爪夹板异常(640)X23E
+    [PLCBit(BitType.M, 2541, LogType.Alarm)] public bool PLC2_M2541 { get => Get<bool>(); set => Set(value); } // B(夹)出料旋臂右夹爪夹板异常(641)X23F
+    [PLCBit(BitType.M, 2542, LogType.Alarm)] public bool PLC2_M2542 { get => Get<bool>(); set => Set(value); } // B(夹)进料开爪压板伸未达定点(642)X284+X286
+    [PLCBit(BitType.M, 2543, LogType.Alarm)] public bool PLC2_M2543 { get => Get<bool>(); set => Set(value); } // B(夹)进料开爪压板缩未达定点(643)X285+X287
+    [PLCBit(BitType.M, 2544, LogType.Alarm)] public bool PLC2_M2544 { get => Get<bool>(); set => Set(value); } // B(夹)出料开爪压板伸未达定点(644)X288+X28A
+    [PLCBit(BitType.M, 2545, LogType.Alarm)] public bool PLC2_M2545 { get => Get<bool>(); set => Set(value); } // B(夹)出料开爪压板缩未达定点(645)X289+X28B
+    [PLCBit(BitType.M, 2546, LogType.Alarm)] public bool PLC2_M2546 { get => Get<bool>(); set => Set(value); } // B(夹)电源相序异常(646)X216
+    [PLCBit(BitType.M, 2547, LogType.Alarm)] public bool PLC2_M2547 { get => Get<bool>(); set => Set(value); } // B(夹)<客户端>排风系统未运转(647)X217
+    [PLCBit(BitType.M, 2548, LogType.Alarm)] public bool PLC2_M2548 { get => Get<bool>(); set => Set(value); } // C(夹)水平校正负极限(648)
+    [PLCBit(BitType.M, 2549, LogType.Alarm)] public bool PLC2_M2549 { get => Get<bool>(); set => Set(value); } // C(夹)水平校正正极限(649)
+    [PLCBit(BitType.M, 2550, LogType.Alarm)] public bool PLC2_M2550 { get => Get<bool>(); set => Set(value); } // B(夹)水平校正夹板未达定点(650)X230
+    [PLCBit(BitType.M, 2551, LogType.Alarm)] public bool PLC2_M2551 { get => Get<bool>(); set => Set(value); } // B(夹)水平校正放板未达定点(651)X231
     [PLCBit(BitType.M, 2552, LogType.Alarm)] public bool PLC2_M2552 { get => Get<bool>(); set => Set(value); } // B(夹)水平校正马达异常(652)
     [PLCBit(BitType.M, 2553, LogType.Alarm)] public bool PLC2_M2553 { get => Get<bool>(); set => Set(value); } // B(夹)水平校正夹爪夹板异常(653)
-    [PLCBit(BitType.M, 2556, LogType.Alarm)] public bool PLC2_M2556 { get => Get<bool>(); set => Set(value); } // B(夹)进料夹爪异常(656)
-    [PLCBit(BitType.M, 2559, LogType.Alarm)] public bool PLC2_M2559 { get => Get<bool>(); set => Set(value); } // B(夹)水平校正SENSOR异常(659)
-    [PLCBit(BitType.M, 2560, LogType.Alarm)] public bool PLC2_M2560 { get => Get<bool>(); set => Set(value); } // B(夹)出料接驳夹爪夹板异常(660)
-    [PLCBit(BitType.M, 2561, LogType.Alarm)] public bool PLC2_M2561 { get => Get<bool>(); set => Set(value); } // B(夹)出料旋臂旋转未达定点(661)
-    [PLCBit(BitType.M, 2562, LogType.Alarm)] public bool PLC2_M2562 { get => Get<bool>(); set => Set(value); } // B(夹)安全门复归要求(662)
-    [PLCBit(BitType.M, 2563, LogType.Alarm)] public bool PLC2_M2563 { get => Get<bool>(); set => Set(value); } // A(夹)炉内掉板异常(663)
-    [PLCBit(BitType.M, 2564, LogType.Alarm)] public bool PLC2_M2564 { get => Get<bool>(); set => Set(value); } // B(夹)出料确认无板(664)
+    [PLCBit(BitType.M, 2554, LogType.Alarm)] public bool PLC2_M2554 { get => Get<bool>(); set => Set(value); } // C(夹)紧急停止2开关压下(654)X211
+    [PLCBit(BitType.M, 2555, LogType.Alarm)] public bool PLC2_M2555 { get => Get<bool>(); set => Set(value); } // C(夹)安全门复归要求(655)X224
+    [PLCBit(BitType.M, 2556, LogType.Alarm)] public bool PLC2_M2556 { get => Get<bool>(); set => Set(value); } // B(夹)进料夹爪异常(656)X202,X280
+    [PLCBit(BitType.M, 2559, LogType.Alarm)] public bool PLC2_M2559 { get => Get<bool>(); set => Set(value); } // B(夹)水平校正SENSOR异常(659)X233,X232
+    [PLCBit(BitType.M, 2563, LogType.Alarm)] public bool PLC2_M2563 { get => Get<bool>(); set => Set(value); } // A(夹)炉内掉板异常(663)X20F
+    [PLCBit(BitType.M, 2564, LogType.Alarm)] public bool PLC2_M2564 { get => Get<bool>(); set => Set(value); } // C(夹)出料确认无板(664)X20A
+    [PLCBit(BitType.M, 2565, LogType.Alarm)] public bool PLC2_M2565 { get => Get<bool>(); set => Set(value); } // B(夹)下料横移SENSOR异常(665)
     [PLCBit(BitType.M, 2566, LogType.Alarm)] public bool PLC2_M2566 { get => Get<bool>(); set => Set(value); } // B(夹)进料开爪逾时未关爪异常(666)
     [PLCBit(BitType.M, 2567, LogType.Alarm)] public bool PLC2_M2567 { get => Get<bool>(); set => Set(value); } // B(夹)出料开爪逾时未关爪异常(667)
     [PLCBit(BitType.M, 2568, LogType.Alarm)] public bool PLC2_M2568 { get => Get<bool>(); set => Set(value); } // B(夹)上传动出料有板无法出板提示(668)
+    [PLCBit(BitType.M, 2570, LogType.Alarm)] public bool PLC2_M2570 { get => Get<bool>(); set => Set(value); } // B(夹)第3段加热风车过载(670)
+    [PLCBit(BitType.M, 2571, LogType.Alarm)] public bool PLC2_M2571 { get => Get<bool>(); set => Set(value); } // B(夹)第3段低温警报(671)
+    [PLCBit(BitType.M, 2572, LogType.Alarm)] public bool PLC2_M2572 { get => Get<bool>(); set => Set(value); } // B(夹)第3段温控器超温(672)
+    [PLCBit(BitType.M, 2573, LogType.Alarm)] public bool PLC2_M2573 { get => Get<bool>(); set => Set(value); } // B(夹)第3段OTP超温(673)
+    [PLCBit(BitType.M, 2574, LogType.Alarm)] public bool PLC2_M2574 { get => Get<bool>(); set => Set(value); } // B(夹)第3段循环风车INV.1异常(674)
+    [PLCBit(BitType.M, 2575, LogType.Alarm)] public bool PLC2_M2575 { get => Get<bool>(); set => Set(value); } // B(夹)第(3)段加热NFB跳脱检知(675)
     [PLCBit(BitType.M, 2580, LogType.Alarm)] public bool PLC2_M2580 { get => Get<bool>(); set => Set(value); } // B(夹)第1-2 OTP超温(660)X21E
     [PLCBit(BitType.M, 2581, LogType.Alarm)] public bool PLC2_M2581 { get => Get<bool>(); set => Set(value); } // B(夹)第2-2 OTP超温(661)X22E
     [PLCBit(BitType.M, 2582, LogType.Alarm)] public bool PLC2_M2582 { get => Get<bool>(); set => Set(value); } // B(夹)第1-2段加热风车过载(676)X21D
-    [PLCBit(BitType.M, 2583, LogType.Alarm)] public bool PLC2_M2583 { get => Get<bool>(); set => Set(value); } // B(夹)第2-2加热风车过载(677)X22D
+    [PLCBit(BitType.M, 2583, LogType.Alarm)] public bool PLC2_M2583 { get => Get<bool>(); set => Set(value); } // B(夹)第2-2段加热风车过载(677)X22D
     [PLCBit(BitType.M, 2584, LogType.Alarm)] public bool PLC2_M2584 { get => Get<bool>(); set => Set(value); } // B(夹)第1槽压差异常
     [PLCBit(BitType.M, 2585, LogType.Alarm)] public bool PLC2_M2585 { get => Get<bool>(); set => Set(value); } // B(夹)第2槽压差异常
     [PLCBit(BitType.M, 2590, LogType.Alarm)] public bool PLC2_M2590 { get => Get<bool>(); set => Set(value); } // B(夹)进料钩爪压板钩未达定点(690)

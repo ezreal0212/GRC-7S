@@ -21,8 +21,7 @@ public class TotalPLCViewModel
 
     public Coater1ViewModel Coater1VM { get; }
     public Coater2ViewModel Coater2VM { get; }
-    public Coater3ViewModel Coater3VM { get; }
-
+ 
 
     public TotalPLCViewModel(IGate PLCGate, IDialogService dialog, IDataBase<TemperatureRecord> temperatureRecordDB)
     {
@@ -66,32 +65,14 @@ public class TotalPLCViewModel
                                                                   }));
 
 
-        Coater3VM = new Coater3ViewModel(PLCGate,
-                                                    3,
-                                                    "Coater3",
-                                                    temperatureRecordDB,
-                                                    (bits_shift: new Dictionary<BitType, int>
-                                                                 {
-                                                                     { BitType.B, 0 },
-                                                                     { BitType.M, 0 },
-                                                                     { BitType.S, 0 },
-                                                                     { BitType.X, 0 },
-                                                                     { BitType.Y, 0 }
-                                                                 },
-                                                     datas_shift: new Dictionary<DataType, int>
-                                                                  {
-                                                                      { DataType.D, 0 },
-                                                                      { DataType.W, 0 }
-                                                                  }));
+      
 
 
         Coater1VM.EventHappened += e => EventHappened?.Invoke((e.type, e.time, e.note, e.tag, e.value, e.plcTag));
         Coater2VM.EventHappened += e => EventHappened?.Invoke((e.type, e.time, e.note, e.tag, e.value, e.plcTag));
-        Coater3VM.EventHappened     += e => EventHappened?.Invoke((e.type, e.time, e.note, e.tag, e.value, e.plcTag));
 
         Coater1VM.ActionEvent += action => ActionEvent?.Invoke(action);
         Coater2VM.ActionEvent += action => ActionEvent?.Invoke(action);
-        Coater3VM.ActionEvent     += action => ActionEvent?.Invoke(action);
 
         _checker = new Timer(_ =>
         {
@@ -108,7 +89,6 @@ public class TotalPLCViewModel
 
                 PLCGate.SetReadListsByDataModels(Coater1VM.Coater1Obj);
                 PLCGate.SetReadListsByDataModels(Coater2VM.Coater2Obj);
-                PLCGate.SetReadListsByDataModels(Coater3VM.Coater3Obj);
             }
 
             _checker?.Change(150, Timeout.Infinite);
@@ -157,6 +137,5 @@ public class TotalPLCViewModel
         _checker?.Dispose();
         Coater1VM?.Dispose();
         Coater2VM?.Dispose();
-        Coater3VM?.Dispose();
     }
 }

@@ -37,10 +37,7 @@
             <TabItem Header="{DynamicResource 第二段}">
                 <localViews:Coater2View />
             </TabItem>
-
-            <TabItem Header="{DynamicResource 第三段}">
-                <localViews:Coater3View />
-            </TabItem>
+        
         </TabControl>
 
     </Grid>

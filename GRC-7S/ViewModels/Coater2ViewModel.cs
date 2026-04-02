@@ -8,9 +8,6 @@ using GRC7S.Models;
 using PLCService;
 using Serilog;
 
-
-
-
 namespace GRC7S.ViewModels;
 
 public class Coater2ViewModel : ObservableObject //: Equipment
@@ -44,18 +41,18 @@ public class Coater2ViewModel : ObservableObject //: Equipment
             //    UpdatePointValue(StatusPointOthersList, name, value);
             //}
             //else
-            
+
             if (logType == LogType.DataVariables)
             {
                 UpdatePointValue(StatusPointList, name, value);
             }
 
             object normalizedType = type!;
-        
+
             if (type is BitType bitType)
             {
                 normalizedType = bitType;
-            }         
+            }
             else if (type is DataType dataType)
             {
                 normalizedType = dataType;
@@ -70,7 +67,7 @@ public class Coater2ViewModel : ObservableObject //: Equipment
                 {
                     switch (name)
                     {
-                     
+
 
                         default:
                             break;
@@ -107,14 +104,14 @@ public class Coater2ViewModel : ObservableObject //: Equipment
                 case LogType.NormalData:
                 case LogType.CustomData:
                 case LogType.RecipeSet:
-                case LogType.StatusVariables:                 
+                case LogType.StatusVariables:
                 case LogType.EquipmentConstants:
                 case LogType.DataVariables:
-                case LogType.Alert:                 
+                case LogType.Alert:
                 case LogType.Alarm:
                 case LogType.Trigger:
                     {
-                     
+
                         EventHappened?.Invoke(eventval!);
                     }
                     break;
@@ -131,30 +128,36 @@ public class Coater2ViewModel : ObservableObject //: Equipment
     public async Task<bool> WriteRecipe(PLCRecipe r)
     {
         // 寫入參數
-        //Coater2Obj.RecipeName          = r.RecipeName;
-        Coater2Obj.SubstrateWidth      = r.SubstrateWidthSV;
-        Coater2Obj.PartNumber          = r.PartNumberNameSV;
-        Coater2Obj.InkName             = r.InkNameSV;       
-        Coater2Obj.CoatingSpeed        = r.Coater2CoatingSpeed;
-        Coater2Obj.CoatingTimes        = r.Coater2CoatingTimes;
-        Coater2Obj.FeedingDropSpeed    = r.Coater2FeedingDownSpeed;
-        Coater2Obj.InkWeightTolerance  = r.Coater2InkWeightTolerance;
-        Coater2Obj.BladePressure1SV    = r.Coater2BladePressure1SV;
-        Coater2Obj.BladePressure2SV    = r.Coater2BladePressure2SV;
-        Coater2Obj.BladePressure3SV    = r.Coater2BladePressure3SV;
-        Coater2Obj.BladePressure4SV    = r.Coater2BladePressure4SV;
-      
-        Coater2Obj.BakingTimeSV       = r.Coater2BakingTimeSV;
+        //Coater2Obj.RecipeName                  = r.RecipeName;
+        Coater2Obj.SubstrateWidth              = r.SubstrateWidthSV;
+        Coater2Obj.PartNumber                  = r.PartNumberNameSV;
+        Coater2Obj.InkName                     = r.InkNameSV;
+       
+        Coater2Obj.CoatingSpeed                = r.Coater2CoatingSpeed;
+        Coater2Obj.CoatingTimes                = r.Coater2CoatingTimes;
+        Coater2Obj.FeedingDropSpeed            = r.Coater2FeedingDownSpeed;
+        Coater2Obj.InkWeightTolerance          = r.Coater2InkWeightTolerance;
+
+        Coater2Obj.BladePressure1SV            = r.Coater2BladePressure1SV;
+        Coater2Obj.BladePressure2SV            = r.Coater2BladePressure2SV;
+        Coater2Obj.BladePressure3SV            = r.Coater2BladePressure3SV;
+        Coater2Obj.BladePressure4SV            = r.Coater2BladePressure4SV;
+
+        Coater2Obj.BakingTimeSV                = r.Coater2BakingTimeSV;
         Coater2Obj.OvenSV1                     = r.Coater2OvenSV1;
         Coater2Obj.OvenSV2                     = r.Coater2OvenSV2;
-
+        Coater2Obj.OvenSV3                     = r.Coater2OvenSV3;
+        Coater2Obj.OvenSV4                     = r.Coater2OvenSV4;
+        Coater2Obj.OvenSV5                     = r.Coater2OvenSV5;
+        Coater2Obj.OvenSV6                     = r.Coater2OvenSV6;
+        Coater2Obj.OvenSV7                     = r.Coater2OvenSV7;
+        Coater2Obj.OvenSV8                     = r.Coater2OvenSV8;
 
         await Task.Delay(200);
 
         // 等 50 秒
         return await WaitForRecipeVerifyAsync(r, timeoutMs: 50_000);
     }
-
 
 
     private async Task<bool> WaitForRecipeVerifyAsync(PLCRecipe r, int timeoutMs, int intervalMs = 300)
@@ -172,10 +175,11 @@ public class Coater2ViewModel : ObservableObject //: Equipment
         return false;
     }
 
+
     private bool VerifyRecipe(PLCRecipe r)
     {
         return
-        
+            
             Coater2Obj.SubstrateWidth     == r.SubstrateWidthSV &&
             Coater2Obj.CoatingSpeed       == r.Coater2CoatingSpeed &&
             Coater2Obj.CoatingTimes       == r.Coater2CoatingTimes &&
@@ -187,7 +191,13 @@ public class Coater2ViewModel : ObservableObject //: Equipment
             Coater2Obj.InkWeightTolerance == r.Coater2InkWeightTolerance &&
             Coater2Obj.BakingTimeSV       == r.Coater2BakingTimeSV &&
             Coater2Obj.OvenSV1            == r.Coater2OvenSV1 &&
-            Coater2Obj.OvenSV2            == r.Coater2OvenSV2;
+            Coater2Obj.OvenSV2            == r.Coater2OvenSV2 &&
+            Coater2Obj.OvenSV3            == r.Coater2OvenSV3 &&
+            Coater2Obj.OvenSV4            == r.Coater2OvenSV4 &&
+            Coater2Obj.OvenSV5            == r.Coater2OvenSV5 &&
+            Coater2Obj.OvenSV6            == r.Coater2OvenSV6 &&
+            Coater2Obj.OvenSV7            == r.Coater2OvenSV7 &&
+            Coater2Obj.OvenSV8            == r.Coater2OvenSV8;
     }
 
     public async Task<bool> GCPWriteRecipe(PLCRecipe r)
@@ -212,14 +222,14 @@ public class Coater2ViewModel : ObservableObject //: Equipment
         }
 
         return false;
-    } 
+    }
 
     private bool VerifyGCPRecipe(PLCRecipe r)
     {
         return
         Coater2Obj.BakingTimeSV == r.Coater2BakingTimeSV &&
         Coater2Obj.OvenSV1 == r.Coater2OvenSV1 &&
-        Coater2Obj.OvenSV2 == r.Coater2OvenSV2 ;
+        Coater2Obj.OvenSV2 == r.Coater2OvenSV2;
 
     }
 
@@ -255,8 +265,13 @@ public class Coater2ViewModel : ObservableObject //: Equipment
         };
 
         record.TemperatureList.Add(new TemperatureData("Coater2OvenPV1", Coater2Obj.OvenPV1.ToString()));
-        record.TemperatureList.Add(new TemperatureData("Coater2OvenPV2", Coater2Obj.OvenPV2.ToString()));      
-       
+        record.TemperatureList.Add(new TemperatureData("Coater2OvenPV2", Coater2Obj.OvenPV2.ToString()));
+        record.TemperatureList.Add(new TemperatureData("Coater2OvenPV3", Coater2Obj.OvenPV3.ToString()));
+        record.TemperatureList.Add(new TemperatureData("Coater2OvenPV4", Coater2Obj.OvenPV4.ToString()));
+        record.TemperatureList.Add(new TemperatureData("Coater2OvenPV5", Coater2Obj.OvenPV5.ToString()));
+        record.TemperatureList.Add(new TemperatureData("Coater2OvenPV6", Coater2Obj.OvenPV6.ToString()));
+        record.TemperatureList.Add(new TemperatureData("Coater2OvenPV7", Coater2Obj.OvenPV7.ToString()));
+        record.TemperatureList.Add(new TemperatureData("Coater2OvenPV8", Coater2Obj.OvenPV8.ToString()));
         _temperatureRecordDB.Add(record);
     }
 
@@ -342,7 +357,7 @@ public class Coater2ViewModel : ObservableObject //: Equipment
     }
     public void Dispose()
     {
-       
+
     }
 
 
