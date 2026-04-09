@@ -1,62 +1,77 @@
 ﻿<UserControl x:Class="GRC7S.Views.StatusCard"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             mc:Ignorable="d"
-             d:DesignHeight="80"
-             d:DesignWidth="200"
              x:Name="root">
 
-    <Border Margin="5"
+    <Border Margin="10"
             Padding="10"
-            BorderBrush="{StaticResource WindowBackgroundBrush}"
-            BorderThickness="2"
-            CornerRadius="5">
+            CornerRadius="10"
+            BorderBrush="#E2E8F0"
+            BorderThickness="1">
 
+        <!-- 🔹 背景切換 -->
         <Border.Style>
             <Style TargetType="Border">
-                <!-- 預設 OFF 背景色 -->
+
+                <!-- OFF（灰） -->
                 <Setter Property="Background"
-                        Value="{Binding OffBackground, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=LightGray}" />
+                        Value="#E5E7EB" />
 
                 <Style.Triggers>
-                    <!-- ON 狀態背景色 -->
-                    <DataTrigger Binding="{Binding IsOn, RelativeSource={RelativeSource AncestorType=UserControl}}"
+
+                    <!-- ON（綠） -->
+                    <DataTrigger Binding="{Binding IsOn, ElementName=root}"
                                  Value="True">
                         <Setter Property="Background"
-                                Value="{Binding OnBackground, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=LightGreen}" />
+                                Value="#22C55E" />
                     </DataTrigger>
+
                 </Style.Triggers>
             </Style>
         </Border.Style>
 
-        <!-- 文字內容會根據 IsOn 狀態切換 -->
-        <TextBlock FontWeight="Bold"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center">
-            <TextBlock.Style>
-                <Style TargetType="TextBlock">
-                    <!-- 預設 OFF 狀態 -->
-                    <Setter Property="Text"
-                            Value="{Binding OffText, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=OFF}" />
-                    <Setter Property="Foreground"
-                            Value="{Binding OffForeground, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=Black}" />
-                    <Setter Property="FontSize"
-                            Value="{Binding MainTextFontSize, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=16}" />
+        <!-- 🔹 陰影 -->
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="6"
+                              ShadowDepth="2"
+                              Opacity="0.08" />
+        </Border.Effect>
 
-                    <Style.Triggers>
-                        <!-- ON 狀態 -->
-                        <DataTrigger Binding="{Binding IsOn, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                     Value="True">
-                            <Setter Property="Text"
-                                    Value="{Binding OnText, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=ON}" />
-                            <Setter Property="Foreground"
-                                    Value="{Binding OnForeground, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=White}" />
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </TextBlock.Style>
-        </TextBlock>
+        <!-- 🔹 內容 -->
+        <StackPanel VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+
+            <!-- 文字 -->
+            <TextBlock FontSize="13"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center">
+
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+
+                        <!-- OFF -->
+                        <Setter Property="Text"
+                                Value="{Binding OffText, ElementName=root}" />
+                        <Setter Property="Foreground"
+                                Value="#475569" />
+
+                        <Style.Triggers>
+
+                            <!-- ON -->
+                            <DataTrigger Binding="{Binding IsOn, ElementName=root}"
+                                         Value="True">
+                                <Setter Property="Text"
+                                        Value="{Binding OnText, ElementName=root}" />
+                                <Setter Property="Foreground"
+                                        Value="White" />
+                            </DataTrigger>
+
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+
+            </TextBlock>
+
+        </StackPanel>
     </Border>
 </UserControl>

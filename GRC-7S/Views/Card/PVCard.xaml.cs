@@ -34,25 +34,15 @@ public partial class PVCard : UserControl
     public static readonly DependencyProperty TitleProperty =
         DependencyProperty.Register(nameof(Title), typeof(string), typeof(PVCard), new PropertyMetadata(string.Empty));
 
-    // ===== SetValue =====
-    public string SetValue
-    {
-        get => (string)GetValue(SetValueProperty);
-        set => SetValue(SetValueProperty, value);
-    }
-
-    public static readonly DependencyProperty SetValueProperty =
-        DependencyProperty.Register(nameof(SetValue), typeof(string), typeof(PVCard), new PropertyMetadata(string.Empty));
-
     // ===== Value =====
-    public string Value
+    public double Value
     {
-        get => (string)GetValue(ValueProperty);
+        get => (double)GetValue(ValueProperty);
         set => SetValue(ValueProperty, value);
     }
 
     public static readonly DependencyProperty ValueProperty =
-        DependencyProperty.Register(nameof(Value), typeof(string), typeof(PVCard), new PropertyMetadata("0"));
+        DependencyProperty.Register(nameof(Value), typeof(double), typeof(PVCard), new PropertyMetadata(0.0, OnValueChanged));
 
     // ===== Unit =====
     public string Unit
@@ -62,7 +52,7 @@ public partial class PVCard : UserControl
     }
 
     public static readonly DependencyProperty UnitProperty =
-        DependencyProperty.Register(nameof(Unit), typeof(string), typeof(PVCard), new PropertyMetadata("Sec"));
+        DependencyProperty.Register(nameof(Unit), typeof(string), typeof(PVCard), new PropertyMetadata(""));
 
     // ===== ValueForeground =====
     public Brush ValueForeground
@@ -72,48 +62,21 @@ public partial class PVCard : UserControl
     }
 
     public static readonly DependencyProperty ValueForegroundProperty =
-        DependencyProperty.Register(nameof(ValueForeground), typeof(Brush), typeof(PVCard), new PropertyMetadata(Brushes.Black));
+        DependencyProperty.Register(nameof(ValueForeground), typeof(Brush), typeof(PVCard), new PropertyMetadata(Brushes.DodgerBlue));
 
-    // ===== 字型大小屬性（可選，有預設值）=====
-
-    /// <summary>標題字型大小（預設 20）</summary>
-    public double TitleFontSize
+    // ===== 自動顏色邏輯 =====
+    private static void OnValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        get => (double)GetValue(TitleFontSizeProperty);
-        set => SetValue(TitleFontSizeProperty, value);
+        var control = (PVCard)d;
+        var value = (double)e.NewValue;
+
+        // 👉 你可以依設備邏輯調整
+        if (value > 80)
+            control.ValueForeground = Brushes.Red;       // Alarm
+        else if (value > 50)
+            control.ValueForeground = Brushes.Orange;    // Warning
+        else
+            control.ValueForeground = Brushes.DodgerBlue; // Normal
     }
-
-    public static readonly DependencyProperty TitleFontSizeProperty =
-        DependencyProperty.Register(nameof(TitleFontSize), typeof(double), typeof(PVCard), new PropertyMetadata(20.0));
-
-    /// <summary>設定值字型大小（預設 14）</summary>
-    public double SetValueFontSize
-    {
-        get => (double)GetValue(SetValueFontSizeProperty);
-        set => SetValue(SetValueFontSizeProperty, value);
-    }
-
-    public static readonly DependencyProperty SetValueFontSizeProperty =
-        DependencyProperty.Register(nameof(SetValueFontSize), typeof(double), typeof(PVCard), new PropertyMetadata(14.0));
-
-    /// <summary>實際值字型大小（預設 36）</summary>
-    public double ValueFontSize
-    {
-        get => (double)GetValue(ValueFontSizeProperty);
-        set => SetValue(ValueFontSizeProperty, value);
-    }
-
-    public static readonly DependencyProperty ValueFontSizeProperty =
-        DependencyProperty.Register(nameof(ValueFontSize), typeof(double), typeof(PVCard), new PropertyMetadata(36.0));
-
-    /// <summary>單位字型大小（預設 16）</summary>
-    public double UnitFontSize
-    {
-        get => (double)GetValue(UnitFontSizeProperty);
-        set => SetValue(UnitFontSizeProperty, value);
-    }
-
-    public static readonly DependencyProperty UnitFontSizeProperty =
-        DependencyProperty.Register(nameof(UnitFontSize), typeof(double), typeof(PVCard), new PropertyMetadata(16.0));
 }
 

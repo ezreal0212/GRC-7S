@@ -47,8 +47,7 @@
                            Grid.Column="1"
                            Title="{DynamicResource 油墨型號}"
                            Value="{Binding PLC3.InkName}"
-                           Unit=""
-                           ValueFontSize="20"
+                           Unit=""                       
                            ValueForeground="Blue" />
 
         <localViews:PVCard Grid.Row="0"
@@ -146,7 +145,7 @@
                            Title="{DynamicResource 料號}"
                            Value="{Binding PLC3.PartNumber}"
                            Unit=""
-                           ValueFontSize="20"
+                         
                            ValueForeground="Blue" />
 
         <localViews:PVStrCard Grid.Row="3"

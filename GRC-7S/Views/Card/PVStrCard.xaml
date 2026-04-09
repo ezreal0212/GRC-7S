@@ -8,12 +8,12 @@
              d:DesignWidth="260"
              x:Name="root">
 
-    <Border Margin="{Binding Margin, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=5}"
-            Padding="{Binding Padding, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=12}"
-            BorderBrush="{StaticResource WindowBackgroundBrush}"
-            BorderThickness="{Binding BorderThickness, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=2}"
-            CornerRadius="{Binding CornerRadius, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=5}"
-            Background="{Binding Background, RelativeSource={RelativeSource AncestorType=UserControl}, FallbackValue=null}">
+    <Border Margin="10"
+            Background="#F4F7FB"
+            CornerRadius="10"
+            BorderBrush="#E2E8F0"
+            BorderThickness="1"
+            Padding="8">
 
         <Border.Style>
             <Style TargetType="Border">
@@ -44,7 +44,7 @@
                        Text="{Binding Title, RelativeSource={RelativeSource AncestorType=UserControl}}"
                        FontSize="{Binding TitleFontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
                        FontWeight="SemiBold"
-                       Foreground="{Binding TitleForeground, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                       Foreground="#64748B"
                        HorizontalAlignment="Left"
                        Margin="0,0,0,5" />
 
