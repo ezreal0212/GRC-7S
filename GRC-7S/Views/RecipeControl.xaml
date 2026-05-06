@@ -188,7 +188,7 @@
                                         BorderThickness="0,1,0,0">
                                     <TextBlock HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
-                                               Text="{DynamicResource 刮刀壓力設定1}" />
+                                               Text="{DynamicResource DBAR壓力設定1}" />
                                 </Border>
 
                                 <Border Grid.Row="4"
@@ -217,7 +217,7 @@
                                         BorderThickness="0,1,0,0">
                                     <TextBlock HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
-                                               Text="{DynamicResource 刮刀壓力設定2}" />
+                                               Text="{DynamicResource DBAR壓力設定2}" />
                                 </Border>
 
                                 <Border Grid.Row="5"
@@ -246,7 +246,7 @@
                                         BorderThickness="0,1,0,0">
                                     <TextBlock HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
-                                               Text="{DynamicResource 刮刀壓力設定3}" />
+                                               Text="{DynamicResource DBAR壓力設定3}" />
                                 </Border>
 
                                 <Border Grid.Row="6"
@@ -275,7 +275,7 @@
                                         BorderThickness="0,1,0,0">
                                     <TextBlock HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
-                                               Text="{DynamicResource 刮刀壓力設定4}" />
+                                               Text="{DynamicResource DBAR壓力設定4}" />
                                 </Border>
 
                                 <Border Grid.Row="7"
@@ -510,7 +510,7 @@
                                         BorderThickness="0,1,0,0">
                                     <TextBlock HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
-                                               Text="{DynamicResource 刮刀壓力設定1}" />
+                                               Text="{DynamicResource DBAR壓力設定1}" />
                                 </Border>
 
                                 <Border Grid.Row="7"
@@ -539,7 +539,7 @@
                                         BorderThickness="0,1,0,0">
                                     <TextBlock HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
-                                               Text="{DynamicResource 刮刀壓力設定2}" />
+                                               Text="{DynamicResource DBAR壓力設定2}" />
                                 </Border>
 
                                 <Border Grid.Row="8"
@@ -568,7 +568,7 @@
                                         BorderThickness="0,1,0,0">
                                     <TextBlock HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
-                                               Text="{DynamicResource 刮刀壓力設定3}" />
+                                               Text="{DynamicResource DBAR壓力設定3}" />
                                 </Border>
 
                                 <Border Grid.Row="9"
@@ -597,7 +597,7 @@
                                         BorderThickness="0,1,0,0">
                                     <TextBlock HorizontalAlignment="Center"
                                                VerticalAlignment="Center"
-                                               Text="{DynamicResource 刮刀壓力設定4}" />
+                                               Text="{DynamicResource DBAR壓力設定4}" />
                                 </Border>
 
                                 <Border Grid.Row="10"

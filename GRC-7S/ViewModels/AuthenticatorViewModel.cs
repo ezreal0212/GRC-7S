@@ -31,7 +31,18 @@ public class AuthenticatorViewModel : AuthenticatorModel
     public GlobalSettings Settings { get; }
 
 
-  
+    public Dictionary<UserLevel, string> LevelDisplayNames { get; } = new()
+            {
+                { UserLevel.Guest, "访客" },
+                { UserLevel.Operator, "作业员" },
+                { UserLevel.Manager, "组长" },
+                { UserLevel.Administrator, "管理员" },
+                { UserLevel.Super, "超级使用者" }
+            };
+
+    public IEnumerable<KeyValuePair<UserLevel, string>> DisplayLevels =>
+        EditLevels.Select(level => new KeyValuePair<UserLevel, string>(level, LevelDisplayNames[level]));
+
 
 
     public AuthenticatorViewModel()

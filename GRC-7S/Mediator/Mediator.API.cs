@@ -24,29 +24,16 @@ public partial class Mediator : ObservableObject
     {
         try
         {
-         
-
-                // 檢查爐內是否有板
-                if (PLC3.InnerPanelCount > 0)
-            {
-                Log.Warning($"下發配方失敗：爐內有板，數量 = {PLC3.InnerPanelCount}");
-                DialogVM.Show(new Dictionary<Language, string>
-            {
-                { Language.CHS, $"爐內有板 {PLC3.InnerPanelCount} 片，請先清線。" }
-            }, DialogMsgType.Normal);   // 檢查爐內是否有板
+            // 1. 最先檢查 MES 模式
             if (PLC1.MesSwitch != 1)
             {
                 Log.Warning($"下發配方失敗：請先切換機台為MES模式");
                 DialogVM.Show(new Dictionary<Language, string>
             {
                 { Language.CHS, $"下發配方失敗：請先切換機台為MES模式。" }
-            }, DialogMsgType.Normal);
+            });
                 return (1, "下發配方失敗：請先切換機台為MES模式。");
             }
-
-                        return (1, "爐內有板，請先清線。");
-            }
-
 
             var data = req.data;
             if (data == null)
@@ -62,7 +49,7 @@ public partial class Mediator : ObservableObject
                 DialogVM.Show(new Dictionary<Language, string>
                 {
                     { Language.CHS, "下發配方內容有誤. " }
-                },DialogMsgType.Normal);
+                });
 
 
                 return (1, $"配方參數錯誤: {errorMessage}");
@@ -70,6 +57,34 @@ public partial class Mediator : ObservableObject
             }
 
             var recipe = BuildRecipeFromTask(data);
+
+
+            // 檢查爐內是否有板 (任一段有板就算有板)
+            bool hasPanel = !PLC1.LineClear || !PLC2.LineClear || PLC3.InnerPanelCount > 0;
+
+            if (hasPanel)
+            {
+                // 比對配方參數是否與當前相同
+                bool isParamsSame = TotalPLCVM.Coater1VM.VerifyRecipe(recipe) &&
+                                TotalPLCVM.Coater2VM.VerifyRecipe(recipe) &&
+                                TotalPLCVM.Coater3VM.VerifyRecipe(recipe);
+
+                if (!isParamsSame)
+                {
+                    // 參數不同，要求清線
+                    Log.Debug($"下發配方失敗：配方參數不同且爐內有板。");
+
+                    DialogVM.Show(new Dictionary<Language, string>
+                {
+                    { Language.CHS, $"下發配方失敗，爐內有板，請先清線後再下發新配方。" }
+                }, TimeSpan.FromSeconds(5));
+
+                    return (1, "下發配方失敗，配方參數不同，且爐內有板，請先清線。");
+                }
+
+                // 參數相同，繼續執行寫入（會寫入全部，包含配方名稱/料號/油墨型號）
+                Log.Debug($"配方參數與當前相同，繼續寫入配方");
+            }
 
             // 寫入 PLC
             bool writeSuccess = await WriteRecipeToAllPLC(recipe);
@@ -80,7 +95,7 @@ public partial class Mediator : ObservableObject
                 DialogVM.Show(new Dictionary<Language, string>
             {
                 { Language.CHS, "寫入配方失敗，請檢查 PLC 連線狀態" }
-            }, DialogMsgType.Normal);
+            });
 
                 return (1, "寫入配方失敗");
             }
@@ -88,7 +103,7 @@ public partial class Mediator : ObservableObject
             DialogVM.Show(new Dictionary<Language, string>
             {
               { Language.CHS, $"配方下發成功，料號: {data.partnumber}" }
-            }, DialogMsgType.Normal);
+            });
 
             return (0, "成功");
         }
@@ -106,7 +121,7 @@ public partial class Mediator : ObservableObject
         DialogVM.Show(new Dictionary<Language, string>
         {
             { Language.CHS, $"正在寫入配方" }
-        }, DialogMsgType.Normal);
+        });
 
         var tasks = new[]
     {
@@ -144,7 +159,7 @@ public partial class Mediator : ObservableObject
                 case "nt_gltb_003":  // RC1
                 case "nt_gltb_009":  // RC2
                 case "nt_gltb_016":  // RC3
-                    RecipeValidator.ValidateDouble(item, 2.0, 5.0, "墨重誤差值", errors);
+                    RecipeValidator.ValidateDouble(item, 0.1, 2.0, "墨重誤差值", errors);
                     break;
 
                 // 塗布次數 (RC1/RC2/RC3)
@@ -169,11 +184,11 @@ public partial class Mediator : ObservableObject
                     RecipeValidator.ValidateDouble(item, 5.00, 20.00, "入料下降速度", errors);
                     break;
 
-                // 塞孔刮刀壓力 (RC1/RC2/RC3)
+                // DBAR刮刀壓力 (RC1/RC2/RC3)
                 case "nt_gltb_007":  // RC1
                 case "nt_gltb_014":  // RC2
                 case "nt_gltb_022":  // RC3
-                    RecipeValidator.ValidateDouble(item, 0.80, 3.00, "塞孔刮刀壓力", errors);
+                    RecipeValidator.ValidateDouble(item, 0.80, 3.00, "DBAR刮刀壓力", errors);
                     break;
 
                 /// 烤箱溫度設定 (RC1/RC2/RC3)
@@ -278,7 +293,7 @@ public partial class Mediator : ObservableObject
                 case "nt_gltb_006":  // RC1入料下降速度
                     recipe.Coater1FeedingDownSpeed = val;
                     break;
-                case "nt_gltb_007":  // RC1塞孔刮刀壓力
+                case "nt_gltb_007":  // RC1DBAR刮刀壓力
                     recipe.Coater1BladePressure1SV = val;
                     recipe.Coater1BladePressure2SV = val;
                     recipe.Coater1BladePressure3SV = val;

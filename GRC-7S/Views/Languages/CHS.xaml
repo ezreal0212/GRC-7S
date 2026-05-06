@@ -250,10 +250,10 @@
     <sys:String x:Key="InkWeightPV">墨重</sys:String>
 
     <sys:String x:Key="步進間格設定">步进间隔设定</sys:String>
-    <sys:String x:Key="刮刀壓力設定1">刮刀压力设定1</sys:String>
-    <sys:String x:Key="刮刀壓力設定2">刮刀压力设定2</sys:String>
-    <sys:String x:Key="刮刀壓力設定3">刮刀压力设定3</sys:String>
-    <sys:String x:Key="刮刀壓力設定4">刮刀压力设定4</sys:String>
+    <sys:String x:Key="DBAR壓力設定1">DBAR压力设定1</sys:String>
+    <sys:String x:Key="DBAR壓力設定2">DBAR压力设定2</sys:String>
+    <sys:String x:Key="DBAR壓力設定3">DBAR压力设定3</sys:String>
+    <sys:String x:Key="DBAR壓力設定4">DBAR压力设定4</sys:String>
 
     <sys:String x:Key="基板寬度設定">基板宽度设定</sys:String>
     <sys:String x:Key="油墨型號">油墨型号</sys:String>

@@ -310,6 +310,14 @@ public class Coater2DataModel : PLCDataProvider
 
     #endregion
 
+    /// <summary> 爐內板數 </summary>
+    [PLCBit(BitType.M, 1722, LogType.StatusVariables)]
+    public bool LineClear
+    {
+        get => Get<bool>();
+        set => Set(value);
+    }
+
     // ==================== 塗佈機警報點位 (PLC2) ====================
     [PLCBit(BitType.F, 0, LogType.Alarm)] public bool PLC2_F000 { get => Get<bool>(); set => Set(value); } // B(涂)涂布压轮左伸出未达定点(000)X7B
     [PLCBit(BitType.F, 1, LogType.Alarm)] public bool PLC2_F001 { get => Get<bool>(); set => Set(value); } // B(涂)涂布压轮右伸出未达定点(001)X7C

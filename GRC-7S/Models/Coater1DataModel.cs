@@ -196,7 +196,7 @@ public class Coater1DataModel : PLCDataProvider
 
     #endregion
 
-    #region 刮刀壓力
+    #region DBAR刮刀壓力
 
     [PLCData(DataType.D, 100, 0.01, LogType.StatusVariables)]
     public double BladePressure1SV
@@ -320,6 +320,14 @@ public class Coater1DataModel : PLCDataProvider
     }
 
     #endregion
+
+    /// <summary> 爐內板數 </summary>
+    [PLCBit(BitType.M, 1722, LogType.StatusVariables)]
+    public bool LineClear
+    {
+        get => Get<bool>();
+        set => Set(value);
+    }
 
 
     // ==================== F 點位 (0 ~ 143) ====================

@@ -266,7 +266,7 @@ namespace GRC7S.ViewModels
                                 "NT_GLTB_004" => "RC1 塗布次數",
                                 "NT_GLTB_005" => "RC1 塗布速度",
                                 "NT_GLTB_006" => "RC1 入料下降速度",
-                                "NT_GLTB_007" => "RC1 塞孔刮刀壓力",
+                                "NT_GLTB_007" => "RC1 DBAR刮刀壓力",
                                 "NT_GLTB_008" => "RC1 烤箱溫度設定",
                                 "NT_GLTB_026" => "RC1 塞孔次數",
                                 "NT_GLTB_027" => "RC1 烘烤時間設定",
@@ -276,7 +276,7 @@ namespace GRC7S.ViewModels
                                 "NT_GLTB_010" => "RC2 塗布次數",
                                 "NT_GLTB_012" => "RC2 塗布速度",
                                 "NT_GLTB_013" => "RC2 入料下降速度",
-                                "NT_GLTB_014" => "RC2 塞孔刮刀壓力",
+                                "NT_GLTB_014" => "RC2 DBAR刮刀壓力",
                                 "NT_GLTB_015" => "RC2 烤箱溫度設定",
                                 "NT_GLTB_028" => "RC2 烘烤時間設定",
 
@@ -285,7 +285,7 @@ namespace GRC7S.ViewModels
                                 "NT_GLTB_018" => "RC3 塗布次數",
                                 "NT_GLTB_020" => "RC3 塗布速度",
                                 "NT_GLTB_021" => "RC3 入料下降速度",
-                                "NT_GLTB_022" => "RC3 塞孔刮刀壓力",
+                                "NT_GLTB_022" => "RC3 DBAR刮刀壓力",
                                 "NT_GLTB_023" => "RC3 烘烤時間設定",
                                 "NT_GLTB_024" => "RC3 烤箱溫度設定",
 

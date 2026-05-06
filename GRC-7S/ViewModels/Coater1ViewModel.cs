@@ -179,7 +179,7 @@ public class Coater1ViewModel : ObservableObject //: Equipment
 
 
 
-    private bool VerifyRecipe(PLCRecipe r)
+    public bool VerifyRecipe(PLCRecipe r)
     {
         return
 

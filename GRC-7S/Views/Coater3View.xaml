@@ -94,28 +94,28 @@
 
         <localViews:PVCard Grid.Row="1"
                            Grid.Column="2"
-                           Title="{DynamicResource 刮刀壓力設定1}"
+                           Title="{DynamicResource DBAR壓力設定1}"
                            Value="{Binding PLC3.BladePressure1SV}"
                            Unit="kg/cm2"
                            ValueForeground="Red" />
 
         <localViews:PVCard Grid.Row="1"
                            Grid.Column="3"
-                           Title="{DynamicResource 刮刀壓力設定2}"
+                           Title="{DynamicResource DBAR壓力設定2}"
                            Value="{Binding PLC3.BladePressure2SV}"
                            Unit="kg/cm2"
                            ValueForeground="Red" />
 
         <localViews:PVCard Grid.Row="1"
                            Grid.Column="4"
-                           Title="{DynamicResource 刮刀壓力設定3}"
+                           Title="{DynamicResource DBAR壓力設定3}"
                            Value="{Binding PLC3.BladePressure3SV}"
                            Unit="kg/cm2"
                            ValueForeground="Red" />
 
         <localViews:PVCard Grid.Row="1"
                            Grid.Column="5"
-                           Title="{DynamicResource 刮刀壓力設定4}"
+                           Title="{DynamicResource DBAR壓力設定4}"
                            Value="{Binding PLC3.BladePressure4SV}"
                            Unit="kg/cm2"
                            ValueForeground="Red" />

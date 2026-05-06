@@ -78,7 +78,7 @@
 
             <!-- 🔹 Value（核心） -->
             <TextBlock Grid.Row="2"
-                       Text="{Binding Value, ElementName=root, StringFormat={}{0:0}}"
+                       Text="{Binding Value, ElementName=root, StringFormat={}{0:0.####}}"
                        FontSize="32"
                        FontWeight="SemiBold"
                        Foreground="{Binding ValueForeground, ElementName=root}"

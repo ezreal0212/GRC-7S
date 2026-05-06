@@ -10,8 +10,8 @@ namespace GRC7S.Models;
 public class PLCRecipe : RecipeBase<PLCRecipe>
 {
 
-    public double InkWeightToleranceMin => 2.0;
-    public double InkWeightToleranceMax => 5.0;
+    public double InkWeightToleranceMin => 0.1;
+    public double InkWeightToleranceMax => 2.0;
 
 
     public double FeedingDownSpeedMin => 5.00;
@@ -26,8 +26,8 @@ public class PLCRecipe : RecipeBase<PLCRecipe>
     public short CoatingTimesMin => 1;
     public short CoatingTimesMax => 99;
 
-    public double DBarMin => 0.8;
-    public double DBarMax => 3.0;
+    public double DBarMin => 0.80;
+    public double DBarMax => 3.00;
 
     public short WidthMin => 480;
     public short WidthMax => 530;
@@ -510,7 +510,7 @@ public class PLCRecipe : RecipeBase<PLCRecipe>
         Coater1CoatingTimes           = 1;
         Coater1PlugTimes              = 1;
         Coater1FeedingDownSpeed       = 5.0;      
-        Coater1InkWeightTolerance     = 2.0;
+        Coater1InkWeightTolerance     = 0.5;
 
         Coater1BladePressure1SV       = 1.50;
         Coater1BladePressure2SV       = 1.50;
@@ -524,7 +524,7 @@ public class PLCRecipe : RecipeBase<PLCRecipe>
         Coater2CoatingSpeed           = 0.5;
         Coater2CoatingTimes           = 1;      
         Coater2FeedingDownSpeed       = 5.0;
-        Coater2InkWeightTolerance     = 2.0;
+        Coater2InkWeightTolerance     = 0.5;
 
         Coater2BladePressure1SV       = 1.50;
         Coater2BladePressure2SV       = 1.50;
@@ -538,7 +538,7 @@ public class PLCRecipe : RecipeBase<PLCRecipe>
         Coater3CoatingSpeed           = 0.5;
         Coater3CoatingTimes           = 1;
         Coater3FeedingDownSpeed       = 5.0;
-        Coater3InkWeightTolerance     = 2.0;
+        Coater3InkWeightTolerance     = 0.5;
 
         Coater3BladePressure1SV       = 1.50;
         Coater3BladePressure2SV       = 1.50;
